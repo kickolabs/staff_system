@@ -35,6 +35,7 @@ Target URL: **https://staff.maverickghouse.com**. The full specification is in [
 | `pnpm typecheck`   | TypeScript check                                                 |
 | `pnpm lint`        | ESLint                                                           |
 | `pnpm db:push`     | Apply `supabase/migrations` to the database in `SUPABASE_DB_URL` |
+| `pnpm db:backup`   | Read-only export of all tables (add `--files` for uploads) to `backups/` |
 | `pnpm db:types`    | Regenerate `src/lib/types/database.ts` from the live schema      |
 | `pnpm setup:users` | Create the initial Management, Ajay and Bibin accounts (idempotent) |
 | `pnpm test:rls`    | Role-based access tests (creates and cleans up `[RLS-TEST]` rows) |
@@ -96,4 +97,4 @@ src/lib/               Supabase clients, auth guards, navigation, formatting, ty
 | 9     | Staff management, news, notification centre, activity monitor, profile, settings | Done (51/51 Phase 9 tests) |
 | 10    | Reports (6 periods, counts, details, CSV, print, print preview) | Done (36/36 report tests) |
 | 11    | Notification delivery engine + full testing (browser, mobile, roles, errors) | Done (delivery 43/43, browser 99/99) |
-| 12    | Deployment (Vercel, domain, scheduler, WhatsApp go-live)        | Pending                                                   |
+| 12    | Deployment preparation (hardening, icons, scheduler, backups, guide) | Prepared – follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md); go-live steps need Management accounts |
