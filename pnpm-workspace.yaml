@@ -1,0 +1,4 @@
+allowBuilds:
+  # esbuild (used by the tsx test runner) works from its prebuilt platform
+  # package; its install script is not needed, so it stays disabled.
+  esbuild: false

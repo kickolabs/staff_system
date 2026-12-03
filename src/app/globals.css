@@ -1,26 +1,157 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/* -------------------------------------------------------------------------- */
+/* MG-OCC design tokens                                                        */
+/* White surfaces · pink→orange brand · medium neutral grey text              */
+/* -------------------------------------------------------------------------- */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+
+  --color-brand-from: var(--brand-from);
+  --color-brand-to: var(--brand-to);
+  --color-heading: var(--heading);
+
+  --color-status-pending: var(--status-pending);
+  --color-status-progress: var(--status-progress);
+  --color-status-bidding: var(--status-bidding);
+  --color-status-completed: var(--status-completed);
+  --color-status-blocked: var(--status-blocked);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Brand */
+  --brand-from: #e5337f; /* pink */
+  --brand-to: #f7822b;   /* orange */
+
+  /* Surfaces & text */
+  --background: #fafafb;          /* very light grey body */
+  --foreground: #545b66;          /* medium neutral grey body text */
+  --heading: #3b414a;             /* headings: darker grey, never black */
+  --card: #ffffff;
+  --card-foreground: #545b66;
+  --popover: #ffffff;
+  --popover-foreground: #545b66;
+
+  --primary: #e0457a;             /* solid fallback for gradient brand */
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f6;
+  --secondary-foreground: #3b414a;
+  --muted: #f4f4f6;
+  --muted-foreground: #7d8591;
+  --accent: #fdf0f4;              /* soft pink tint for hover/active */
+  --accent-foreground: #c42f66;
+  --destructive: #d93c3c;
+
+  --border: #e7e8ec;              /* light grey borders */
+  --input: #e2e4e9;
+  --ring: #f0a3bf;
+
+  /* Task status colours */
+  --status-pending: #b7791f;
+  --status-progress: #2f6fdb;
+  --status-bidding: #8a4fd8;
+  --status-completed: #23905a;
+  --status-blocked: #d93c3c;
+
+  --chart-1: #e5337f;
+  --chart-2: #f7822b;
+  --chart-3: #2f6fdb;
+  --chart-4: #23905a;
+  --chart-5: #8a4fd8;
+  --radius: 0.75rem;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #545b66;
+  --sidebar-primary: #e0457a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fdf0f4;
+  --sidebar-accent-foreground: #c42f66;
+  --sidebar-border: #eceef1;
+  --sidebar-ring: #f0a3bf;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply text-heading;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .bg-brand-gradient {
+    background-image: linear-gradient(120deg, var(--brand-from), var(--brand-to));
+  }
+  .text-brand-gradient {
+    background-image: linear-gradient(120deg, var(--brand-from), var(--brand-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-soft {
+    box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  }
+}
+
+/* Print: white page, grey text, hide app chrome */
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  .report-document { font-size: 11px; }
+  .report-document table { page-break-inside: auto; }
+  .report-document thead { display: table-header-group; } /* repeat header on each page */
+  body { background: #fff !important; color: #444 !important; }
+  .no-print { display: none !important; }
 }
