@@ -12,11 +12,6 @@ const sessions = [];
 
 const { data: settings } = await service.from("org_settings").select("timezone, default_task_due_time, task_reminder_interval_hours, task_due_soon_hours").single();
 const TZ = settings.timezone;
-const localNow = () => {
-  const p = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
-  const g = (t) => p.find((x) => x.type === t).value;
-  return { date: `${g("year")}-${g("month")}-${g("day")}`, time: `${g("hour") === "24" ? "00" : g("hour")}:${g("minute")}` };
-};
 const shiftLocal = (minutes) => {
   const d = new Date(Date.now() + minutes * 60000);
   const p = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(d);
