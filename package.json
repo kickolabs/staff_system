@@ -29,7 +29,9 @@
     "test:phase-d": "node --env-file=.env.local scripts/test-phase-d.mjs",
     "test:phase-e": "node --env-file=.env.local scripts/test-phase-e.mjs",
     "test:phase-f": "node --env-file=.env.local scripts/test-phase-f.mjs",
-    "test:phase-g": "node --env-file=.env.local scripts/test-phase-g.mjs"
+    "test:phase-g": "node --env-file=.env.local scripts/test-phase-g.mjs",
+    "test:phase-h": "node --env-file=.env.local scripts/test-phase-h.mjs",
+    "test:enhancements": "pnpm test:phase-a && pnpm test:phase-b && pnpm test:phase-c && pnpm test:phase-d && pnpm test:phase-e && pnpm test:phase-f && pnpm test:phase-g && pnpm test:phase-h"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

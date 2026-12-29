@@ -70,11 +70,13 @@ try {
     const { data: own } = await ajay.client.from("notifications").select("id").eq("event_type", "event.birthday").like("title", `%${people.ajay.full_name}%`);
     check("Ajay is not sent 'Today is Ajay's birthday'", own?.length === 0);
     const d = await getPage("/overview", bibin.cookie());
-    check("Bibin's dashboard shows the birthday banner", d.html.includes(`Today is ${people.ajay.full_name}`) && d.html.includes("happy birthday"));
+    // React splits the banner text with <!-- --> markers in server HTML; match the banner itself.
+    const banner = new RegExp(`Today is (<!-- -->)?${people.ajay.full_name}(<!-- -->)?(&#x27;|')s birthday!`);
+    check("Bibin's dashboard shows the birthday banner", banner.test(d.html) && d.html.includes("happy birthday"));
     const d2 = await getPage("/overview", ajay.cookie());
     check("Ajay's dashboard says 'Happy birthday, Ajay!'", d2.html.includes(`Happy birthday, ${people.ajay.full_name}!`));
     const ad = await getPage("/overview", admin.cookie());
-    check("Management dashboard shows it too", ad.html.includes(`Today is ${people.ajay.full_name}`));
+    check("Management dashboard shows it too", banner.test(ad.html));
   }
 
   console.log("\nEvents: create & visibility");

@@ -192,11 +192,6 @@ export async function deleteMeeting(id: string): Promise<ActionResult> {
   redirect("/meetings");
 }
 
-/** Is automatic Google Meet generation configured on the server? (boolean only) */
-export async function googleMeetAvailable(): Promise<boolean> {
-  return loadGoogleConfig() !== null;
-}
-
 const meetRequestSchema = z.object({
   title: z.string().trim().min(3, "Add a meeting title first").max(200),
   meeting_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose the meeting date first"),
