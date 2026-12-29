@@ -1122,14 +1122,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_path": string | null,"created_at": string,"date_of_birth": string | null,"department": string | null,"designation": string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date": string | null,"last_active_at": string | null,"phone": string | null,"role": Database["public"]['Enums']["app_role"],"status": Database["public"]['Enums']["account_status"],"updated_at": string
+                    "avatar_path": string | null,"company_name": string | null,"created_at": string,"date_of_birth": string | null,"department": string | null,"designation": string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date": string | null,"last_active_at": string | null,"phone": string | null,"role": Database["public"]['Enums']["app_role"],"status": Database["public"]['Enums']["account_status"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_path"?: string | null,"created_at"?: string,"date_of_birth"?: string | null,"department"?: string | null,"designation"?: string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
+                    "avatar_path"?: string | null,"company_name"?: string | null,"created_at"?: string,"date_of_birth"?: string | null,"department"?: string | null,"designation"?: string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
                   }
                   Update: {
-                    "avatar_path"?: string | null,"created_at"?: string,"date_of_birth"?: string | null,"department"?: string | null,"designation"?: string | null,"email"?: string,"employee_id"?: string,"full_name"?: string,"id"?: string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
+                    "avatar_path"?: string | null,"company_name"?: string | null,"created_at"?: string,"date_of_birth"?: string | null,"department"?: string | null,"designation"?: string | null,"email"?: string,"employee_id"?: string,"full_name"?: string,"id"?: string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -1776,7 +1776,7 @@ isOneToOne: false
                            },
 "staff_directory":
 { Args: Record<PropertyKey, never>; Returns: {
-              "designation": string,"full_name": string,"id": string,"role": Database["public"]['Enums']["app_role"],"status": Database["public"]['Enums']["account_status"]
+              "company_name": string,"designation": string,"full_name": string,"id": string,"role": Database["public"]['Enums']["app_role"],"status": Database["public"]['Enums']["account_status"]
             }[]
                            },
 "task_deadline":

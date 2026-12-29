@@ -16,9 +16,10 @@ import { uploadTaskFile, validateTaskFile } from "@/lib/upload";
 import { createTask, updateTask } from "@/app/(app)/tasks/actions";
 import type { ActionResult } from "@/lib/action-result";
 import type { Tables } from "@/lib/types/database";
+import { nameWithCompany } from "@/lib/staff-label";
 
 type Task = Tables<"tasks">;
-type StaffOption = { id: string; full_name: string; role: string };
+type StaffOption = { id: string; full_name: string; role: string; company_name?: string | null };
 
 type Props = {
   mode: "create" | "edit";
@@ -107,7 +108,7 @@ export function TaskForm({ mode, task, staff, isSuperAdmin, currentUserId, curre
                 </option>
                 {assignable.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.full_name}
+                    {nameWithCompany(s.full_name, s.company_name)}
                     {s.role === "super_admin" ? " (Management)" : ""}
                   </option>
                 ))}

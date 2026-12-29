@@ -24,6 +24,7 @@ const profileFields = {
     .refine((v) => v === null || /^\+?[0-9 ()-]{7,20}$/.test(v), "Enter a valid phone number"),
   designation: text(120, "Designation"),
   department: text(120, "Department"),
+  company_name: text(120, "Company Name"),
   joining_date: z
     .string()
     .trim()
