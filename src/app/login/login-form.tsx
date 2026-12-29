@@ -6,6 +6,7 @@ import { Loader2, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/shared/password-input";
 import { signIn, type SignInState } from "./actions";
 
 export function LoginForm({ next, notice }: { next?: string; notice?: string }) {
@@ -37,10 +38,9 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
 
       <div className="space-y-1.5">
         <Label htmlFor="password">Password</Label>
-        <Input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete="current-password"
           required
           aria-invalid={Boolean(state.fieldErrors?.password)}

@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { KeyRound, Loader2, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/shared/password-input";
 import { Field } from "@/components/shared/form-fields";
 import { changePassword, updateOwnProfile } from "@/app/(app)/profile/actions";
 import type { ActionResult } from "@/lib/action-result";
@@ -47,13 +48,13 @@ export function ChangePasswordForm() {
   return (
     <form ref={form} onSubmit={submitWithoutReset(action)} className="grid gap-3 sm:grid-cols-3" noValidate>
       <Field label="Current password" htmlFor="current" error={fe.current}>
-        <Input id="current" name="current" type="password" autoComplete="current-password" required />
+        <PasswordInput id="current" name="current" autoComplete="current-password" required />
       </Field>
       <Field label="New password" htmlFor="next" error={fe.next} hint="12+ characters, letters and a number">
-        <Input id="next" name="next" type="password" autoComplete="new-password" required />
+        <PasswordInput id="next" name="next" autoComplete="new-password" required />
       </Field>
       <Field label="Confirm new password" htmlFor="confirm" error={fe.confirm}>
-        <Input id="confirm" name="confirm" type="password" autoComplete="new-password" required />
+        <PasswordInput id="confirm" name="confirm" autoComplete="new-password" required />
       </Field>
       <div className="sm:col-span-3">
         <Button type="submit" disabled={pending} className="bg-brand-gradient text-white hover:opacity-95">
