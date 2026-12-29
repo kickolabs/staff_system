@@ -638,14 +638,14 @@ isOneToOne: false
                   ]
                 },"meetings": {
                   Row: {
-                    "created_at": string,"created_by": string,"description": string | null,"end_time": string,"id": string,"location": string | null,"meeting_date": string,"meeting_link": string | null,"notes": string | null,"start_time": string,"status": Database["public"]['Enums']["meeting_status"],"title": string,"updated_at": string
+                    "created_at": string,"created_by": string,"description": string | null,"end_time": string,"google_event_id": string | null,"id": string,"location": string | null,"meeting_date": string,"meeting_link": string | null,"notes": string | null,"platform": string,"start_time": string,"status": Database["public"]['Enums']["meeting_status"],"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by": string,"description"?: string | null,"end_time": string,"id"?: string,"location"?: string | null,"meeting_date": string,"meeting_link"?: string | null,"notes"?: string | null,"start_time": string,"status"?: Database["public"]['Enums']["meeting_status"],"title": string,"updated_at"?: string
+                    "created_at"?: string,"created_by": string,"description"?: string | null,"end_time": string,"google_event_id"?: string | null,"id"?: string,"location"?: string | null,"meeting_date": string,"meeting_link"?: string | null,"notes"?: string | null,"platform"?: string,"start_time": string,"status"?: Database["public"]['Enums']["meeting_status"],"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string,"description"?: string | null,"end_time"?: string,"id"?: string,"location"?: string | null,"meeting_date"?: string,"meeting_link"?: string | null,"notes"?: string | null,"start_time"?: string,"status"?: Database["public"]['Enums']["meeting_status"],"title"?: string,"updated_at"?: string
+                    "created_at"?: string,"created_by"?: string,"description"?: string | null,"end_time"?: string,"google_event_id"?: string | null,"id"?: string,"location"?: string | null,"meeting_date"?: string,"meeting_link"?: string | null,"notes"?: string | null,"platform"?: string,"start_time"?: string,"status"?: Database["public"]['Enums']["meeting_status"],"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1356,6 +1356,11 @@ isOneToOne: false
                            },
 "mark_all_notifications_read":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"meeting_conflicts":
+{ Args: { "p_date": string,"p_end": string,"p_exclude"?: string,"p_participants": (string)[],"p_start": string }; Returns: {
+              "end_time": string,"full_name": string,"meeting_id": string,"profile_id": string,"start_time": string,"title": string
+            }[]
                            },
 "notify_company_event":
 { Args: { "p_event_id": string,"p_kind": string }; Returns: string

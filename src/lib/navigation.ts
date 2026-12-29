@@ -12,6 +12,7 @@ import {
   Activity,
   Banknote,
   PartyPopper,
+  CalendarRange,
   type LucideIcon,
 } from "lucide-react";
 
@@ -29,6 +30,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/tasks", label: "Tasks", icon: ListChecks },
   { href: "/attendance", label: "Attendance", icon: Clock },
   { href: "/finance", label: "Financial Records", icon: Wallet },
+  { href: "/calendar", label: "Calendar", icon: CalendarRange },
   { href: "/meetings", label: "Meetings", icon: CalendarDays },
   { href: "/events", label: "Events", icon: PartyPopper },
   { href: "/b2b", label: "B2B Partners", icon: Handshake },
