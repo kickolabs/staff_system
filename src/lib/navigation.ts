@@ -10,6 +10,7 @@ import {
   Megaphone,
   Settings,
   Activity,
+  Banknote,
   type LucideIcon,
 } from "lucide-react";
 
@@ -32,6 +33,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/reports", label: "Reports", icon: FileBarChart },
   { href: "/activity", label: "Activity Monitor", icon: Activity, superAdminOnly: true },
   { href: "/staff", label: "Staff Management", icon: Users, superAdminOnly: true },
+  { href: "/salary", label: "Salary Management", icon: Banknote, superAdminOnly: true },
   { href: "/news", label: "Staff News", icon: Megaphone },
   { href: "/settings", label: "Settings", icon: Settings, superAdminOnly: true },
 ];

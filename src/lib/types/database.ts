@@ -312,6 +312,82 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"employee_salary_details": {
+                  Row: {
+                    "created_at": string,"currency": string,"employee_id": string,"id": string,"monthly_salary": number,"remarks": string | null,"salary_effective_date": string,"updated_at": string,"updated_by": string | null,"working_days_per_month": number,"working_hours_per_day": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"currency"?: string,"employee_id": string,"id"?: string,"monthly_salary": number,"remarks"?: string | null,"salary_effective_date": string,"updated_at"?: string,"updated_by"?: string | null,"working_days_per_month"?: number,"working_hours_per_day"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"currency"?: string,"employee_id"?: string,"id"?: string,"monthly_salary"?: number,"remarks"?: string | null,"salary_effective_date"?: string,"updated_at"?: string,"updated_by"?: string | null,"working_days_per_month"?: number,"working_hours_per_day"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "employee_salary_details_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: true
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "employee_salary_details_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "employee_salary_details_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "employee_salary_details_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"employee_salary_history": {
+                  Row: {
+                    "changed_by": string | null,"created_at": string,"employee_id": string,"id": string,"monthly_salary": number,"salary_effective_date": string,"working_days_per_month": number,"working_hours_per_day": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "changed_by"?: string | null,"created_at"?: string,"employee_id": string,"id"?: string,"monthly_salary": number,"salary_effective_date": string,"working_days_per_month": number,"working_hours_per_day": number
+                  }
+                  Update: {
+                    "changed_by"?: string | null,"created_at"?: string,"employee_id"?: string,"id"?: string,"monthly_salary"?: number,"salary_effective_date"?: string,"working_days_per_month"?: number,"working_hours_per_day"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "employee_salary_history_changed_by_fkey"
+      columns: ["changed_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "employee_salary_history_changed_by_fkey"
+      columns: ["changed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "employee_salary_history_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "employee_salary_history_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"financial_attachments": {
                   Row: {
                     "created_at": string,"file_name": string,"id": string,"mime_type": string,"record_id": string,"size_bytes": number,"storage_path": string,"uploaded_by": string | null
@@ -770,6 +846,76 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"permission_approval_history": {
+                  Row: {
+                    "action": string,"actor_id": string | null,"created_at": string,"details": NonNullable<Json>,"from_status": Database["public"]['Enums']["permission_status"] | null,"id": string,"request_id": string,"to_status": Database["public"]['Enums']["permission_status"] | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"actor_id"?: string | null,"created_at"?: string,"details"?: NonNullable<Json>,"from_status"?: Database["public"]['Enums']["permission_status"] | null,"id"?: string,"request_id": string,"to_status"?: Database["public"]['Enums']["permission_status"] | null
+                  }
+                  Update: {
+                    "action"?: string,"actor_id"?: string | null,"created_at"?: string,"details"?: NonNullable<Json>,"from_status"?: Database["public"]['Enums']["permission_status"] | null,"id"?: string,"request_id"?: string,"to_status"?: Database["public"]['Enums']["permission_status"] | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "permission_approval_history_actor_id_fkey"
+      columns: ["actor_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "permission_approval_history_actor_id_fkey"
+      columns: ["actor_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "permission_approval_history_request_id_fkey"
+      columns: ["request_id"]
+isOneToOne: false
+      referencedRelation: "permission_requests"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"permission_requests": {
+                  Row: {
+                    "admin_remarks": string | null,"created_at": string,"duration_minutes": number,"employee_id": string,"end_time": string,"id": string,"leave_days": number,"leave_days_override": number | null,"permission_date": string,"reason": string,"remarks": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"start_time": string,"status": Database["public"]['Enums']["permission_status"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "admin_remarks"?: string | null,"created_at"?: string,"duration_minutes"?: number,"employee_id": string,"end_time": string,"id"?: string,"leave_days"?: number,"leave_days_override"?: number | null,"permission_date": string,"reason": string,"remarks"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"start_time": string,"status"?: Database["public"]['Enums']["permission_status"],"updated_at"?: string
+                  }
+                  Update: {
+                    "admin_remarks"?: string | null,"created_at"?: string,"duration_minutes"?: number,"employee_id"?: string,"end_time"?: string,"id"?: string,"leave_days"?: number,"leave_days_override"?: number | null,"permission_date"?: string,"reason"?: string,"remarks"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"start_time"?: string,"status"?: Database["public"]['Enums']["permission_status"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "permission_requests_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "permission_requests_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "permission_requests_reviewed_by_fkey"
+      columns: ["reviewed_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "permission_requests_reviewed_by_fkey"
+      columns: ["reviewed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"permissions": {
                   Row: {
                     "created_at": string,"description": string,"id": string,"key": string,"updated_at": string
@@ -863,6 +1009,44 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"salary_calculations": {
+                  Row: {
+                    "calculated_by": string | null,"created_at": string,"daily_salary": number,"employee_id": string,"id": string,"leave_days": number,"monthly_salary": number,"net_salary": number,"permission_ids": (string)[],"salary_month": string,"total_deduction": number,"updated_at": string,"working_days_per_month": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "calculated_by"?: string | null,"created_at"?: string,"daily_salary": number,"employee_id": string,"id"?: string,"leave_days": number,"monthly_salary": number,"net_salary": number,"permission_ids"?: (string)[],"salary_month": string,"total_deduction": number,"updated_at"?: string,"working_days_per_month": number
+                  }
+                  Update: {
+                    "calculated_by"?: string | null,"created_at"?: string,"daily_salary"?: number,"employee_id"?: string,"id"?: string,"leave_days"?: number,"monthly_salary"?: number,"net_salary"?: number,"permission_ids"?: (string)[],"salary_month"?: string,"total_deduction"?: number,"updated_at"?: string,"working_days_per_month"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "salary_calculations_calculated_by_fkey"
+      columns: ["calculated_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "salary_calculations_calculated_by_fkey"
+      columns: ["calculated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "salary_calculations_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "salary_calculations_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"task_activity_logs": {
                   Row: {
@@ -1015,6 +1199,11 @@ isOneToOne: false
             "announce":
 { Args: { "p_id": string }; Returns: string
                            },
+"calculate_salary":
+{ Args: { "p_employee": string,"p_month": string }; Returns: {
+              "daily_salary": number,"employee_id": string,"half_day_salary": number,"has_salary": boolean,"hourly_salary": number,"leave_days": number,"monthly_salary": number,"net_salary": number,"permission_ids": (string)[],"salary_month": string,"total_deduction": number,"working_days_per_month": number,"working_hours_per_day": number
+            }[]
+                           },
 "can_access_object":
 { Args: { "p_bucket": string,"p_name": string }; Returns: boolean
                            },
@@ -1086,6 +1275,9 @@ isOneToOne: false
 "is_super_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"leave_days_label":
+{ Args: { "p": number }; Returns: string
+                           },
 "mark_all_notifications_read":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -1097,6 +1289,9 @@ isOneToOne: false
                            },
 "org_today":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"permission_leave_days":
+{ Args: { "p_minutes": number }; Returns: number
                            },
 "profile_name":
 { Args: { "p_id": string }; Returns: string
@@ -1151,7 +1346,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "account_status": "active"|"inactive","announcement_audience": "all"|"selected","announcement_status": "draft"|"published"|"archived","app_role": "super_admin"|"employee","attendance_event_type": "check_in"|"lunch_out"|"lunch_in"|"check_out","attendance_status": "in_progress"|"complete"|"pending_verification"|"verified"|"exception","b2b_business_status": "new_lead"|"contacted"|"discussion"|"mou_pending"|"mou_in_review"|"active"|"on_hold"|"closed","delivery_status": "pending"|"processing"|"sent"|"delivered"|"read"|"failed","finance_status": "pending"|"submitted"|"approved"|"rejected","meeting_status": "scheduled"|"in_progress"|"completed"|"cancelled","mou_status": "not_started"|"draft"|"sent"|"under_review"|"signed"|"expired"|"not_required","notification_channel": "whatsapp"|"website"|"push"|"sms"|"email","payment_method": "cash"|"upi"|"bank_transfer"|"card"|"cheque"|"other","task_priority": "low"|"medium"|"high"|"urgent","task_status": "pending"|"in_progress"|"bidding"|"completed"|"blocked"
+            "account_status": "active"|"inactive","announcement_audience": "all"|"selected","announcement_status": "draft"|"published"|"archived","app_role": "super_admin"|"employee","attendance_event_type": "check_in"|"lunch_out"|"lunch_in"|"check_out","attendance_status": "in_progress"|"complete"|"pending_verification"|"verified"|"exception","b2b_business_status": "new_lead"|"contacted"|"discussion"|"mou_pending"|"mou_in_review"|"active"|"on_hold"|"closed","delivery_status": "pending"|"processing"|"sent"|"delivered"|"read"|"failed","finance_status": "pending"|"submitted"|"approved"|"rejected","meeting_status": "scheduled"|"in_progress"|"completed"|"cancelled","mou_status": "not_started"|"draft"|"sent"|"under_review"|"signed"|"expired"|"not_required","notification_channel": "whatsapp"|"website"|"push"|"sms"|"email","payment_method": "cash"|"upi"|"bank_transfer"|"card"|"cheque"|"other","permission_status": "pending"|"approved"|"rejected"|"cancelled","task_priority": "low"|"medium"|"high"|"urgent","task_status": "pending"|"in_progress"|"bidding"|"completed"|"blocked"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1267,7 +1462,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "account_status": ["active", "inactive"],"announcement_audience": ["all", "selected"],"announcement_status": ["draft", "published", "archived"],"app_role": ["super_admin", "employee"],"attendance_event_type": ["check_in", "lunch_out", "lunch_in", "check_out"],"attendance_status": ["in_progress", "complete", "pending_verification", "verified", "exception"],"b2b_business_status": ["new_lead", "contacted", "discussion", "mou_pending", "mou_in_review", "active", "on_hold", "closed"],"delivery_status": ["pending", "processing", "sent", "delivered", "read", "failed"],"finance_status": ["pending", "submitted", "approved", "rejected"],"meeting_status": ["scheduled", "in_progress", "completed", "cancelled"],"mou_status": ["not_started", "draft", "sent", "under_review", "signed", "expired", "not_required"],"notification_channel": ["whatsapp", "website", "push", "sms", "email"],"payment_method": ["cash", "upi", "bank_transfer", "card", "cheque", "other"],"task_priority": ["low", "medium", "high", "urgent"],"task_status": ["pending", "in_progress", "bidding", "completed", "blocked"]
+            "account_status": ["active", "inactive"],"announcement_audience": ["all", "selected"],"announcement_status": ["draft", "published", "archived"],"app_role": ["super_admin", "employee"],"attendance_event_type": ["check_in", "lunch_out", "lunch_in", "check_out"],"attendance_status": ["in_progress", "complete", "pending_verification", "verified", "exception"],"b2b_business_status": ["new_lead", "contacted", "discussion", "mou_pending", "mou_in_review", "active", "on_hold", "closed"],"delivery_status": ["pending", "processing", "sent", "delivered", "read", "failed"],"finance_status": ["pending", "submitted", "approved", "rejected"],"meeting_status": ["scheduled", "in_progress", "completed", "cancelled"],"mou_status": ["not_started", "draft", "sent", "under_review", "signed", "expired", "not_required"],"notification_channel": ["whatsapp", "website", "push", "sms", "email"],"payment_method": ["cash", "upi", "bank_transfer", "card", "cheque", "other"],"permission_status": ["pending", "approved", "rejected", "cancelled"],"task_priority": ["low", "medium", "high", "urgent"],"task_status": ["pending", "in_progress", "bidding", "completed", "blocked"]
           }
         }
 } as const

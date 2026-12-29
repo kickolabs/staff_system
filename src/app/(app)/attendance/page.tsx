@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, CalendarDays, ChevronLeft, ChevronRight, History, SlidersHorizontal } from "lucide-react";
+import { AlertTriangle, CalendarClock, CalendarDays, ChevronLeft, ChevronRight, History, SlidersHorizontal } from "lucide-react";
 import { requireSession } from "@/lib/auth";
 import { getOrgTimezone, getStaffDirectory } from "@/lib/data/tasks";
 import {
@@ -8,10 +8,13 @@ import {
   getMyToday,
   listAttendance,
   listExceptions,
+  listPermissions,
 } from "@/lib/data/attendance";
 import { AttendancePanel } from "@/components/attendance/attendance-panel";
 import { AttendanceTable, type AttendanceLine } from "@/components/attendance/attendance-table";
 import { AttendanceStatusBadge } from "@/components/attendance/attendance-status-badge";
+import { PermissionRequestButton } from "@/components/attendance/permission-form";
+import { PermissionTable } from "@/components/attendance/permission-table";
 import { Pagination } from "@/components/shared/pagination";
 import { NativeSelect } from "@/components/shared/form-fields";
 import { Input } from "@/components/ui/input";
@@ -50,9 +53,10 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
 
   if (!isSuperAdmin) {
     // ------------------------------------------------------------ employee
-    const [{ today, timezone, row, expected }, history] = await Promise.all([
+    const [{ today, timezone, row, expected }, history, myPermissions] = await Promise.all([
       getMyToday(profile.id),
       listAttendance({ employee: profile.id, ...filters }),
+      listPermissions({ employee: profile.id, status: null, month: null, limit: 50 }),
     ]);
     const lines: AttendanceLine[] = history.rows.map((r) => ({ key: r.id, date: r.work_date, employeeId: r.employee_id, row: r }));
     return (
@@ -68,6 +72,15 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
             check_out: expected?.expected_check_out,
           }}
         />
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="flex items-center gap-2 text-base font-semibold">
+              <CalendarClock className="size-4 text-muted-foreground" /> My permission requests
+            </h2>
+            <PermissionRequestButton today={today} />
+          </div>
+          <PermissionTable rows={myPermissions} timezone={timezone} showEmployee={false} emptyText="You have not requested any permission yet." />
+        </section>
         <section className="space-y-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 className="flex items-center gap-2 text-base font-semibold">
@@ -89,7 +102,7 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
   const dateParam = param(sp, "date");
   const requestedView = param(sp, "view");
   const view =
-    requestedView === "history" || requestedView === "exceptions" || requestedView === "daily"
+    requestedView === "history" || requestedView === "exceptions" || requestedView === "daily" || requestedView === "permissions"
       ? requestedView
       : employee && !dateParam
         ? "history"
@@ -101,10 +114,55 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
     { key: "daily", label: "Daily view", icon: CalendarDays },
     { key: "history", label: "History", icon: History },
     { key: "exceptions", label: "Exceptions", icon: AlertTriangle },
+    { key: "permissions", label: "Permissions", icon: CalendarClock },
   ] as const;
 
   let body: React.ReactNode;
-  if (view === "daily") {
+  if (view === "permissions") {
+    const statusParam = param(sp, "status");
+    const status = ["pending", "approved", "rejected", "cancelled"].includes(statusParam ?? "") ? statusParam : null;
+    const monthParam = param(sp, "month");
+    const month = monthParam && /^\d{4}-\d{2}$/.test(monthParam) ? monthParam : null;
+    const rows = await listPermissions({ employee, status, month });
+    const pendingCount = (await listPermissions({ employee: null, status: "pending", month: null })).length;
+    body = (
+      <>
+        <form method="get" action="/attendance" className="flex flex-wrap items-end gap-2 rounded-2xl border bg-card p-4 shadow-soft">
+          <input type="hidden" name="view" value="permissions" />
+          <label className="space-y-1 text-xs text-muted-foreground">
+            Status
+            <NativeSelect name="status" defaultValue={status ?? ""} className="w-40">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="cancelled">Cancelled</option>
+            </NativeSelect>
+          </label>
+          <label className="min-w-44 flex-1 space-y-1 text-xs text-muted-foreground sm:flex-none">
+            Employee
+            <NativeSelect name="employee" defaultValue={employee ?? ""}>
+              <option value="">All employees</option>
+              {directory.map((d) => <option key={d.id} value={d.id}>{d.full_name}</option>)}
+            </NativeSelect>
+          </label>
+          <label className="space-y-1 text-xs text-muted-foreground">
+            Month
+            <Input type="month" name="month" defaultValue={month ?? ""} className="h-9 w-44" />
+          </label>
+          <Button type="submit" variant="outline" size="sm" className="h-9">
+            <SlidersHorizontal /> Apply
+          </Button>
+          {pendingCount > 0 && (
+            <Link href="/attendance?view=permissions&status=pending" className="ml-auto self-center rounded-full border border-status-pending/30 bg-status-pending/10 px-3 py-1 text-xs font-medium text-status-pending">
+              {pendingCount} awaiting approval
+            </Link>
+          )}
+        </form>
+        <PermissionTable rows={rows} names={nameOf} timezone={timezone} showEmployee emptyText="No permission requests match these filters." />
+      </>
+    );
+  } else if (view === "daily") {
     const sheet = await getDailySheet(dateParam && ISO.test(dateParam) ? dateParam : null);
     const date = sheet.date;
     const lines: AttendanceLine[] = sheet.lines
