@@ -73,6 +73,9 @@ export function StaffForm({
           <Field label="Department" htmlFor="department" error={fe.department}>
             <Input id="department" name="department" maxLength={120} defaultValue={profile?.department ?? ""} />
           </Field>
+          <Field label="Company Name" htmlFor="company_name" error={fe.company_name} hint="Shown next to the name in task allocation, e.g. Ajay (KickoTech)">
+            <Input id="company_name" name="company_name" maxLength={120} defaultValue={profile?.company_name ?? ""} />
+          </Field>
           <Field label="Joining Date" htmlFor="joining_date" error={fe.joining_date}>
             <Input id="joining_date" name="joining_date" type="date" defaultValue={profile?.joining_date ?? ""} />
           </Field>

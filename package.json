@@ -31,6 +31,7 @@
     "test:phase-f": "node --env-file=.env.local scripts/test-phase-f.mjs",
     "test:phase-g": "node --env-file=.env.local scripts/test-phase-g.mjs",
     "test:phase-h": "node --env-file=.env.local scripts/test-phase-h.mjs",
+    "test:company-name": "node --env-file=.env.local scripts/test-company-name.mjs",
     "test:enhancements": "pnpm test:phase-a && pnpm test:phase-b && pnpm test:phase-c && pnpm test:phase-d && pnpm test:phase-e && pnpm test:phase-f && pnpm test:phase-g && pnpm test:phase-h"
   },
   "dependencies": {

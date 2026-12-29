@@ -40,6 +40,7 @@ export default async function ProfilePage() {
               ["Email", p.email],
               ["Designation", p.designation ?? "—"],
               ["Department", p.department ?? "—"],
+              ["Company Name", p.company_name ?? "—"],
               ["Joining Date", p.joining_date ? formatDay(p.joining_date) : "—"],
             ].map(([k, v]) => (
               <div key={k}>
