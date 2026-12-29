@@ -6,6 +6,7 @@ import { getOrgTimezone, getStaffDirectory } from "@/lib/data/tasks";
 import { FINANCE_CATEGORIES, FINANCE_PAGE_SIZE, FINANCE_STATUSES, PAYMENT_METHOD_LABEL, parseFinanceFilters, type FinanceFilters } from "@/lib/validation/finance";
 import { FINANCE_STATUS_META } from "@/lib/constants";
 import { FinanceStatusBadge } from "@/components/shared/status-badge";
+import { FinanceTabs } from "@/components/bills/finance-tabs";
 import { NativeSelect } from "@/components/shared/form-fields";
 import { Pagination } from "@/components/shared/pagination";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -48,6 +49,7 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="mx-auto max-w-[1400px] space-y-4">
+      <FinanceTabs active="records" />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">{isSuperAdmin ? "Financial records" : "My financial records"}</h2>

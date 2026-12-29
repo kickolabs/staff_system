@@ -5,6 +5,7 @@ import { registerTaskAttachment } from "@/app/(app)/tasks/actions";
 import { registerFinancialAttachment } from "@/app/(app)/finance/actions";
 import { registerMeetingAttachment } from "@/app/(app)/meetings/actions";
 import { registerPartnerAttachment } from "@/app/(app)/b2b/actions";
+import { registerBillAttachment } from "@/app/(app)/finance/bills/actions";
 import type { ActionResult } from "@/lib/action-result";
 
 type RegisterInput = { parentId: string; path: string; fileName: string; mimeType: string; size: number };
@@ -17,7 +18,7 @@ const DOCS = [
 
 /** Client-side mirror of the server rules (the server and Storage re-check). */
 const TARGETS: Record<
-  "task" | "receipt" | "meeting" | "b2b",
+  "task" | "receipt" | "meeting" | "b2b" | "bill",
   { bucket: string; types: string[]; label: string; register: (i: RegisterInput) => Promise<ActionResult> }
 > = {
   task: {
@@ -43,6 +44,12 @@ const TARGETS: Record<
     types: DOCS,
     label: "PDF, images, Word",
     register: registerPartnerAttachment,
+  },
+  bill: {
+    bucket: "bill-invoices",
+    types: ["application/pdf", "image/jpeg", "image/png", "image/webp"],
+    label: "PDF or images",
+    register: registerBillAttachment,
   },
 };
 

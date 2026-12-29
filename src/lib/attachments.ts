@@ -11,7 +11,7 @@ import { friendlyDbError, type ActionResult } from "@/lib/action-result";
  * download links – always as the signed-in user, so RLS applies.
  */
 
-export type AttachmentKind = "task" | "receipt" | "meeting" | "b2b";
+export type AttachmentKind = "task" | "receipt" | "meeting" | "b2b" | "bill";
 
 const MB10 = 10 * 1024 * 1024;
 const DOCS = [
@@ -32,6 +32,7 @@ export const ATTACHMENT_RULES: Record<AttachmentKind, { bucket: string; types: s
     maxBytes: MB10,
   },
   b2b: { bucket: "b2b-documents", types: DOCS, maxBytes: MB10 },
+  bill: { bucket: "bill-invoices", types: ["application/pdf", "image/jpeg", "image/png", "image/webp"], maxBytes: MB10 },
 };
 
 const inputSchema = z.object({
@@ -64,7 +65,9 @@ export async function registerAttachment(kind: AttachmentKind, input: unknown): 
         ? await supabase.from("financial_attachments").insert({ ...file, record_id: parentId })
         : kind === "meeting"
           ? await supabase.from("meeting_attachments").insert({ ...file, meeting_id: parentId })
-          : await supabase.from("b2b_attachments").insert({ ...file, partner_id: parentId });
+          : kind === "bill"
+            ? await supabase.from("bill_attachments").insert({ ...file, bill_id: parentId })
+            : await supabase.from("b2b_attachments").insert({ ...file, partner_id: parentId });
   if (error) return { ok: false, error: friendlyDbError(error, "The file could not be saved.") };
   return { ok: true, message: "File uploaded" };
 }
@@ -72,7 +75,7 @@ export async function registerAttachment(kind: AttachmentKind, input: unknown): 
 export async function attachmentDownloadUrl(kind: AttachmentKind, attachmentId: string): Promise<ActionResult<{ url: string }>> {
   if (!z.uuid().safeParse(attachmentId).success) return { ok: false, error: "Invalid file." };
   const supabase = await createClient();
-  const table = { task: "task_attachments", receipt: "financial_attachments", meeting: "meeting_attachments", b2b: "b2b_attachments" } as const;
+  const table = { task: "task_attachments", receipt: "financial_attachments", meeting: "meeting_attachments", b2b: "b2b_attachments", bill: "bill_attachments" } as const;
   const { data: att } = await supabase.from(table[kind]).select("storage_path, file_name").eq("id", attachmentId).maybeSingle();
   if (!att) return { ok: false, error: "File not found." };
   const { data, error } = await supabase.storage

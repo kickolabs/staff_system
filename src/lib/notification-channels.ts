@@ -65,6 +65,17 @@ export const NOTIFICATION_EVENT_GROUPS: { group: string; events: [string, string
     ],
   },
   {
+    group: "Bills & payments",
+    events: [
+      ["bill.upcoming", "Upcoming bill payments"],
+      ["bill.due", "Bills due today"],
+      ["bill.overdue", "Overdue bills"],
+      ["bill.paid", "Payment completed"],
+      ["bill.pending_verification", "Payment waiting for verification"],
+      ["bill.verification", "Verification still pending"],
+    ],
+  },
+  {
     group: "Reminders",
     events: [
       ["task.reminder_overdue_admin", "Overdue task reminders"],

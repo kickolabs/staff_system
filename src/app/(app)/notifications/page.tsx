@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const metadata = { title: "Notifications" };
 
 const PAGE = 25;
-const CATEGORIES = ["task", "reminder", "attendance", "finance", "meeting", "event", "b2b", "staff", "announcement"] as const;
+const CATEGORIES = ["task", "reminder", "attendance", "finance", "bill", "meeting", "event", "b2b", "staff", "announcement"] as const;
 
 export default async function NotificationsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   await requireSession();

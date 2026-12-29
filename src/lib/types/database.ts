@@ -312,6 +312,120 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"bill_attachments": {
+                  Row: {
+                    "bill_id": string,"created_at": string,"file_name": string,"id": string,"mime_type": string,"size_bytes": number,"storage_path": string,"uploaded_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bill_id": string,"created_at"?: string,"file_name": string,"id"?: string,"mime_type": string,"size_bytes": number,"storage_path": string,"uploaded_by"?: string | null
+                  }
+                  Update: {
+                    "bill_id"?: string,"created_at"?: string,"file_name"?: string,"id"?: string,"mime_type"?: string,"size_bytes"?: number,"storage_path"?: string,"uploaded_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bill_attachments_bill_id_fkey"
+      columns: ["bill_id"]
+isOneToOne: false
+      referencedRelation: "bill_records"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bill_attachments_uploaded_by_fkey"
+      columns: ["uploaded_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "bill_attachments_uploaded_by_fkey"
+      columns: ["uploaded_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"bill_payment_history": {
+                  Row: {
+                    "amount_paid": number,"bill_id": string,"created_at": string,"cycle_due_date": string,"cycle_index": number,"id": string,"paid_on": string,"payment_method": Database["public"]['Enums']["payment_method"] | null,"recorded_by": string | null,"reference_number": string | null,"remarks": string | null,"review_remarks": string | null,"status": Database["public"]['Enums']["bill_payment_status"],"verified_at": string | null,"verified_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_paid": number,"bill_id": string,"created_at"?: string,"cycle_due_date": string,"cycle_index": number,"id"?: string,"paid_on": string,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"recorded_by"?: string | null,"reference_number"?: string | null,"remarks"?: string | null,"review_remarks"?: string | null,"status": Database["public"]['Enums']["bill_payment_status"],"verified_at"?: string | null,"verified_by"?: string | null
+                  }
+                  Update: {
+                    "amount_paid"?: number,"bill_id"?: string,"created_at"?: string,"cycle_due_date"?: string,"cycle_index"?: number,"id"?: string,"paid_on"?: string,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"recorded_by"?: string | null,"reference_number"?: string | null,"remarks"?: string | null,"review_remarks"?: string | null,"status"?: Database["public"]['Enums']["bill_payment_status"],"verified_at"?: string | null,"verified_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bill_payment_history_bill_id_fkey"
+      columns: ["bill_id"]
+isOneToOne: false
+      referencedRelation: "bill_records"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bill_payment_history_recorded_by_fkey"
+      columns: ["recorded_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "bill_payment_history_recorded_by_fkey"
+      columns: ["recorded_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bill_payment_history_verified_by_fkey"
+      columns: ["verified_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "bill_payment_history_verified_by_fkey"
+      columns: ["verified_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"bill_records": {
+                  Row: {
+                    "account_number": string | null,"amount": number,"anchor_due_date": string,"assigned_to": string | null,"bill_name": string,"billing_date": string | null,"billing_lead_days": number,"category": Database["public"]['Enums']["bill_category"],"created_at": string,"created_by": string,"currency": string,"custom_interval_months": number | null,"cycle_index": number,"cycle_status": Database["public"]['Enums']["bill_cycle_status"],"due_date": string,"frequency": Database["public"]['Enums']["bill_frequency"],"id": string,"is_active": boolean,"payment_method": Database["public"]['Enums']["payment_method"] | null,"provider_name": string | null,"reference_number": string | null,"remarks": string | null,"reminder_days_before": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "account_number"?: string | null,"amount": number,"anchor_due_date": string,"assigned_to"?: string | null,"bill_name": string,"billing_date"?: string | null,"billing_lead_days"?: number,"category"?: Database["public"]['Enums']["bill_category"],"created_at"?: string,"created_by": string,"currency"?: string,"custom_interval_months"?: number | null,"cycle_index"?: number,"cycle_status"?: Database["public"]['Enums']["bill_cycle_status"],"due_date": string,"frequency"?: Database["public"]['Enums']["bill_frequency"],"id"?: string,"is_active"?: boolean,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"provider_name"?: string | null,"reference_number"?: string | null,"remarks"?: string | null,"reminder_days_before"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "account_number"?: string | null,"amount"?: number,"anchor_due_date"?: string,"assigned_to"?: string | null,"bill_name"?: string,"billing_date"?: string | null,"billing_lead_days"?: number,"category"?: Database["public"]['Enums']["bill_category"],"created_at"?: string,"created_by"?: string,"currency"?: string,"custom_interval_months"?: number | null,"cycle_index"?: number,"cycle_status"?: Database["public"]['Enums']["bill_cycle_status"],"due_date"?: string,"frequency"?: Database["public"]['Enums']["bill_frequency"],"id"?: string,"is_active"?: boolean,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"provider_name"?: string | null,"reference_number"?: string | null,"remarks"?: string | null,"reminder_days_before"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bill_records_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "bill_records_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bill_records_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "bill_records_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"company_events": {
                   Row: {
                     "assigned_to": string | null,"audience": Database["public"]['Enums']["announcement_audience"],"category": Database["public"]['Enums']["event_category"],"created_at": string,"created_by": string,"description": string | null,"end_time": string | null,"event_date": string,"id": string,"location": string | null,"remarks": string | null,"start_time": string | null,"status": Database["public"]['Enums']["event_status"],"title": string,"updated_at": string
@@ -1376,11 +1490,17 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "announce":
+            "advance_bill":
+{ Args: { "p_bill": string }; Returns: undefined
+                           },
+"announce":
 { Args: { "p_id": string }; Returns: string
                            },
 "announce_birthdays":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"bill_cycle_due":
+{ Args: { "p_anchor": string,"p_custom": number,"p_freq": Database["public"]['Enums']["bill_frequency"],"p_n": number }; Returns: string
                            },
 "calculate_salary":
 { Args: { "p_employee": string,"p_month": string }; Returns: {
@@ -1395,6 +1515,9 @@ isOneToOne: false
                            },
 "can_view_announcement":
 { Args: { "p_announcement_id": string }; Returns: boolean
+                           },
+"can_view_bill":
+{ Args: { "p_id": string }; Returns: boolean
                            },
 "can_view_event":
 { Args: { "p_event_id": string }; Returns: boolean
@@ -1413,6 +1536,9 @@ isOneToOne: false
                            },
 "can_view_task":
 { Args: { "p_task_id": string }; Returns: boolean
+                           },
+"check_bill_reminders":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "check_missing_attendance":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -1526,6 +1652,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"record_bill_payment":
+{ Args: { "p_amount": number,"p_bill": string,"p_method": Database["public"]['Enums']["payment_method"],"p_paid_on": string,"p_reference": string,"p_remarks": string }; Returns: string
+                           },
 "reminder_occurrence_at":
 { Args: { "p_custom": number,"p_freq": Database["public"]['Enums']["reminder_frequency"],"p_n": number,"p_start": string,"p_time": string }; Returns: string
                            },
@@ -1563,10 +1692,13 @@ isOneToOne: false
                            },
 "unread_announcement_count":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"verify_bill_payment":
+{ Args: { "p_approve": boolean,"p_payment": string,"p_remarks": string }; Returns: undefined
                            }
           }
           Enums: {
-            "account_status": "active"|"inactive","announcement_audience": "all"|"selected","announcement_status": "draft"|"published"|"archived","app_role": "super_admin"|"employee","attendance_event_type": "check_in"|"lunch_out"|"lunch_in"|"check_out","attendance_status": "in_progress"|"complete"|"pending_verification"|"verified"|"exception","b2b_business_status": "new_lead"|"contacted"|"discussion"|"mou_pending"|"mou_in_review"|"active"|"on_hold"|"closed","delivery_status": "pending"|"processing"|"sent"|"delivered"|"read"|"failed","event_category": "birthday"|"company_program"|"company_event"|"interview"|"guest_visit"|"business_meeting"|"special_occasion"|"other","event_status": "scheduled"|"completed"|"cancelled","finance_status": "pending"|"submitted"|"approved"|"rejected","meeting_status": "scheduled"|"in_progress"|"completed"|"cancelled","mou_status": "not_started"|"draft"|"sent"|"under_review"|"signed"|"expired"|"not_required","notification_channel": "whatsapp"|"website"|"push"|"sms"|"email","payment_method": "cash"|"upi"|"bank_transfer"|"card"|"cheque"|"other","permission_status": "pending"|"approved"|"rejected"|"cancelled","reminder_category": "bill_payment"|"meeting"|"employee_event"|"customer_follow_up"|"b2b_follow_up"|"company_activity"|"other","reminder_frequency": "once"|"daily"|"weekly"|"monthly"|"custom","reminder_status": "active"|"completed"|"disabled","task_priority": "low"|"medium"|"high"|"urgent","task_status": "pending"|"in_progress"|"bidding"|"completed"|"blocked"
+            "account_status": "active"|"inactive","announcement_audience": "all"|"selected","announcement_status": "draft"|"published"|"archived","app_role": "super_admin"|"employee","attendance_event_type": "check_in"|"lunch_out"|"lunch_in"|"check_out","attendance_status": "in_progress"|"complete"|"pending_verification"|"verified"|"exception","b2b_business_status": "new_lead"|"contacted"|"discussion"|"mou_pending"|"mou_in_review"|"active"|"on_hold"|"closed","bill_category": "airtel_mobile"|"airtel_internet"|"wifi"|"broadband"|"software_subscription"|"domain_renewal"|"hosting"|"office_expense"|"other","bill_cycle_status": "unpaid"|"pending_verification"|"paid","bill_frequency": "once"|"monthly"|"quarterly"|"half_yearly"|"yearly"|"custom","bill_payment_status": "paid"|"pending_verification"|"rejected","delivery_status": "pending"|"processing"|"sent"|"delivered"|"read"|"failed","event_category": "birthday"|"company_program"|"company_event"|"interview"|"guest_visit"|"business_meeting"|"special_occasion"|"other","event_status": "scheduled"|"completed"|"cancelled","finance_status": "pending"|"submitted"|"approved"|"rejected","meeting_status": "scheduled"|"in_progress"|"completed"|"cancelled","mou_status": "not_started"|"draft"|"sent"|"under_review"|"signed"|"expired"|"not_required","notification_channel": "whatsapp"|"website"|"push"|"sms"|"email","payment_method": "cash"|"upi"|"bank_transfer"|"card"|"cheque"|"other","permission_status": "pending"|"approved"|"rejected"|"cancelled","reminder_category": "bill_payment"|"meeting"|"employee_event"|"customer_follow_up"|"b2b_follow_up"|"company_activity"|"other","reminder_frequency": "once"|"daily"|"weekly"|"monthly"|"custom","reminder_status": "active"|"completed"|"disabled","task_priority": "low"|"medium"|"high"|"urgent","task_status": "pending"|"in_progress"|"bidding"|"completed"|"blocked"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1682,7 +1814,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "account_status": ["active", "inactive"],"announcement_audience": ["all", "selected"],"announcement_status": ["draft", "published", "archived"],"app_role": ["super_admin", "employee"],"attendance_event_type": ["check_in", "lunch_out", "lunch_in", "check_out"],"attendance_status": ["in_progress", "complete", "pending_verification", "verified", "exception"],"b2b_business_status": ["new_lead", "contacted", "discussion", "mou_pending", "mou_in_review", "active", "on_hold", "closed"],"delivery_status": ["pending", "processing", "sent", "delivered", "read", "failed"],"event_category": ["birthday", "company_program", "company_event", "interview", "guest_visit", "business_meeting", "special_occasion", "other"],"event_status": ["scheduled", "completed", "cancelled"],"finance_status": ["pending", "submitted", "approved", "rejected"],"meeting_status": ["scheduled", "in_progress", "completed", "cancelled"],"mou_status": ["not_started", "draft", "sent", "under_review", "signed", "expired", "not_required"],"notification_channel": ["whatsapp", "website", "push", "sms", "email"],"payment_method": ["cash", "upi", "bank_transfer", "card", "cheque", "other"],"permission_status": ["pending", "approved", "rejected", "cancelled"],"reminder_category": ["bill_payment", "meeting", "employee_event", "customer_follow_up", "b2b_follow_up", "company_activity", "other"],"reminder_frequency": ["once", "daily", "weekly", "monthly", "custom"],"reminder_status": ["active", "completed", "disabled"],"task_priority": ["low", "medium", "high", "urgent"],"task_status": ["pending", "in_progress", "bidding", "completed", "blocked"]
+            "account_status": ["active", "inactive"],"announcement_audience": ["all", "selected"],"announcement_status": ["draft", "published", "archived"],"app_role": ["super_admin", "employee"],"attendance_event_type": ["check_in", "lunch_out", "lunch_in", "check_out"],"attendance_status": ["in_progress", "complete", "pending_verification", "verified", "exception"],"b2b_business_status": ["new_lead", "contacted", "discussion", "mou_pending", "mou_in_review", "active", "on_hold", "closed"],"bill_category": ["airtel_mobile", "airtel_internet", "wifi", "broadband", "software_subscription", "domain_renewal", "hosting", "office_expense", "other"],"bill_cycle_status": ["unpaid", "pending_verification", "paid"],"bill_frequency": ["once", "monthly", "quarterly", "half_yearly", "yearly", "custom"],"bill_payment_status": ["paid", "pending_verification", "rejected"],"delivery_status": ["pending", "processing", "sent", "delivered", "read", "failed"],"event_category": ["birthday", "company_program", "company_event", "interview", "guest_visit", "business_meeting", "special_occasion", "other"],"event_status": ["scheduled", "completed", "cancelled"],"finance_status": ["pending", "submitted", "approved", "rejected"],"meeting_status": ["scheduled", "in_progress", "completed", "cancelled"],"mou_status": ["not_started", "draft", "sent", "under_review", "signed", "expired", "not_required"],"notification_channel": ["whatsapp", "website", "push", "sms", "email"],"payment_method": ["cash", "upi", "bank_transfer", "card", "cheque", "other"],"permission_status": ["pending", "approved", "rejected", "cancelled"],"reminder_category": ["bill_payment", "meeting", "employee_event", "customer_follow_up", "b2b_follow_up", "company_activity", "other"],"reminder_frequency": ["once", "daily", "weekly", "monthly", "custom"],"reminder_status": ["active", "completed", "disabled"],"task_priority": ["low", "medium", "high", "urgent"],"task_status": ["pending", "in_progress", "bidding", "completed", "blocked"]
           }
         }
 } as const
