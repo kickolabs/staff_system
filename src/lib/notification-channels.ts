@@ -65,6 +65,14 @@ export const NOTIFICATION_EVENT_GROUPS: { group: string; events: [string, string
     ],
   },
   {
+    group: "Reminders",
+    events: [
+      ["task.reminder_overdue_admin", "Overdue task reminders"],
+      ["task.reminder_blocked", "Blocked tasks past deadline"],
+      ["reminder.due", "Scheduled reminders"],
+    ],
+  },
+  {
     group: "Events",
     events: [
       ["event.birthday", "Staff birthdays"],

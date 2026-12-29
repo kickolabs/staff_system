@@ -25,7 +25,8 @@
     "db:backup": "node --env-file=.env.local scripts/backup-export.mjs",
     "test:phase-a": "node --env-file=.env.local scripts/test-phase-a.mjs",
     "test:phase-b": "node --env-file=.env.local scripts/test-phase-b.mjs",
-    "test:phase-c": "node --env-file=.env.local --import tsx scripts/test-phase-c.mts"
+    "test:phase-c": "node --env-file=.env.local --import tsx scripts/test-phase-c.mts",
+    "test:phase-d": "node --env-file=.env.local scripts/test-phase-d.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

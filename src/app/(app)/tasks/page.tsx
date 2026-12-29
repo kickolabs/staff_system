@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { getStaffDirectory, listTasks, staffNameMap } from "@/lib/data/tasks";
+import { getDefaultDueTime, getStaffDirectory, listTasks, staffNameMap } from "@/lib/data/tasks";
 import { PAGE_SIZE, parseTaskFilters } from "@/lib/validation/task";
 import { StatusTabs, TaskFilterForm } from "@/components/tasks/task-filters";
 import { TaskTable } from "@/components/tasks/task-table";
@@ -23,11 +23,12 @@ export default async function TasksPage({
   if (!isSuperAdmin) filters.employee = null;
 
   const supabase = await createClient();
-  const [{ tasks, total, timezone }, names, directory, countsRes] = await Promise.all([
+  const [{ tasks, total, timezone }, names, directory, countsRes, defaultDueTime] = await Promise.all([
     listTasks(filters),
     staffNameMap(),
     getStaffDirectory(),
     supabase.rpc("task_status_counts"),
+    getDefaultDueTime(),
   ]);
 
   // Tab counts (respecting the employee filter / the employee's own scope)
@@ -62,7 +63,7 @@ export default async function TasksPage({
 
       <StatusTabs filters={filters} counts={counts} />
       <TaskFilterForm filters={filters} employees={employees} showEmployee={isSuperAdmin} />
-      <TaskTable tasks={tasks} names={names} timezone={timezone} showAssignee={isSuperAdmin} />
+      <TaskTable tasks={tasks} names={names} timezone={timezone} showAssignee={isSuperAdmin} defaultDueTime={defaultDueTime} />
       <Pagination page={filters.page} pageSize={PAGE_SIZE} total={total} params={params} basePath="/tasks" />
     </div>
   );

@@ -27,6 +27,9 @@ const orgSchema = z
     attendance_reminder_time: time,
     reminder_interval_minutes: z.coerce.number().int().min(5, "At least 5 minutes").max(1440),
     working_days: z.array(z.coerce.number().int().min(1).max(7)).min(1, "Choose at least one working day"),
+    default_task_due_time: time,
+    task_reminder_interval_hours: z.coerce.number().int().min(1, "At least 1 hour").max(168, "At most 168 hours (7 days)"),
+    task_due_soon_hours: z.coerce.number().int().min(0).max(168, "At most 168 hours"),
   })
   .refine((v) => v.check_in_alert_time >= v.expected_check_in, { message: "Alert time must be after the expected check-in", path: ["check_in_alert_time"] })
   .refine((v) => v.expected_lunch_in > v.expected_lunch_out, { message: "Lunch In must be after Lunch Out", path: ["expected_lunch_in"] })
@@ -45,6 +48,9 @@ export async function updateOrgSettings(_prev: ActionResult | null, fd: FormData
     attendance_reminder_time: g("attendance_reminder_time"),
     reminder_interval_minutes: g("reminder_interval_minutes"),
     working_days: fd.getAll("working_days"),
+    default_task_due_time: g("default_task_due_time"),
+    task_reminder_interval_hours: g("task_reminder_interval_hours"),
+    task_due_soon_hours: g("task_due_soon_hours"),
   });
   if (!parsed.success) return { ok: false, error: "Please correct the highlighted fields.", fieldErrors: fieldErrorsFrom(parsed.error) };
   const supabase = await createClient();

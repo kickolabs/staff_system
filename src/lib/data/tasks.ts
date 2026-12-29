@@ -16,6 +16,13 @@ export const getOrgTimezone = cache(async () => {
   return data?.timezone ?? DEFAULT_TIMEZONE;
 });
 
+/** Default deadline time for tasks without a due time ("18:30:00"). */
+export const getDefaultDueTime = cache(async () => {
+  const supabase = await createClient();
+  const { data } = await supabase.from("org_settings").select("default_task_due_time").maybeSingle();
+  return data?.default_task_due_time ?? "18:30:00";
+});
+
 /** id → name for all staff visible to the user (non-private directory). */
 export const getStaffDirectory = cache(async () => {
   const supabase = await createClient();
@@ -41,7 +48,7 @@ export async function listTasks(filters: TaskFilters) {
   let query = supabase
     .from("tasks")
     .select(
-      "id, title, customer_name, customer_message, customer_message_at, assigned_to, created_by, priority, status, due_date, created_at",
+      "id, title, customer_name, customer_message, customer_message_at, assigned_to, created_by, priority, status, due_date, due_time, created_at",
       { count: "exact" },
     );
 
@@ -72,7 +79,7 @@ export async function listTasks(filters: TaskFilters) {
 
 export async function getTask(id: string) {
   const supabase = await createClient();
-  const [taskRes, messagesRes, attachmentsRes, activityRes] = await Promise.all([
+  const [taskRes, messagesRes, attachmentsRes, activityRes, remindersRes] = await Promise.all([
     supabase.from("tasks").select("*").eq("id", id).maybeSingle(),
     supabase.from("task_messages").select("id, body, author_id, created_at").eq("task_id", id).order("created_at", { ascending: false }),
     supabase
@@ -86,6 +93,7 @@ export async function getTask(id: string) {
       .eq("task_id", id)
       .order("created_at", { ascending: false })
       .limit(100),
+    supabase.from("task_reminders").select("id, kind, slot, sent_at, task_status").eq("task_id", id).order("sent_at", { ascending: false }).limit(50),
   ]);
 
   if (taskRes.error) throw new Error(`Could not load task: ${taskRes.error.message}`);
@@ -96,5 +104,6 @@ export async function getTask(id: string) {
     messages: messagesRes.data ?? [],
     attachments: attachmentsRes.data ?? [],
     activity: activityRes.data ?? [],
+    reminders: remindersRes.data ?? [],
   };
 }

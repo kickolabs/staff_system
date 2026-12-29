@@ -33,9 +33,17 @@ export const taskFormSchema = z.object({
   priority: z.enum(TASK_PRIORITIES, "Select a priority"),
   status: z.enum(TASK_STATUSES, "Select a status"),
   due_date: optionalDate,
+  due_time: z
+    .string()
+    .trim()
+    .transform((v) => (v === "" ? null : v))
+    .nullable()
+    .optional()
+    .transform((v) => v ?? null)
+    .refine((v) => v === null || /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/.test(v), "Enter a valid time"),
   customer_message: optionalText(20000, "Customer message"),
   internal_notes: optionalText(20000, "Internal notes"),
-});
+}).refine((v) => !v.due_time || Boolean(v.due_date), { message: "Choose a due date for the due time", path: ["due_time"] });
 
 export type TaskFormValues = z.infer<typeof taskFormSchema>;
 

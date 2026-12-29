@@ -904,14 +904,14 @@ isOneToOne: false
                   ]
                 },"org_settings": {
                   Row: {
-                    "attendance_reminder_time": string,"check_in_alert_time": string,"created_at": string,"expected_check_in": string,"expected_check_out": string,"expected_lunch_in": string,"expected_lunch_out": string,"id": boolean,"organisation_name": string,"portal_url": string,"reminder_interval_minutes": number,"timezone": string,"updated_at": string,"working_days": (number)[]
+                    "attendance_reminder_time": string,"check_in_alert_time": string,"created_at": string,"default_task_due_time": string,"expected_check_in": string,"expected_check_out": string,"expected_lunch_in": string,"expected_lunch_out": string,"id": boolean,"organisation_name": string,"portal_url": string,"reminder_interval_minutes": number,"task_due_soon_hours": number,"task_reminder_interval_hours": number,"timezone": string,"updated_at": string,"working_days": (number)[]
                   }
                   ComputedFields: never
                   Insert: {
-                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
+                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"default_task_due_time"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"task_due_soon_hours"?: number,"task_reminder_interval_hours"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
                   }
                   Update: {
-                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
+                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"default_task_due_time"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"task_due_soon_hours"?: number,"task_reminder_interval_hours"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
                   }
                   Relationships: [
                     
@@ -1035,6 +1035,96 @@ isOneToOne: false
     },{
       foreignKeyName: "push_subscriptions_profile_id_fkey"
       columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"reminder_logs": {
+                  Row: {
+                    "id": string,"occurrence": number,"recipients": (string)[],"reminder_id": string,"scheduled_for": string,"sent_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"occurrence": number,"recipients"?: (string)[],"reminder_id": string,"scheduled_for": string,"sent_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"occurrence"?: number,"recipients"?: (string)[],"reminder_id"?: string,"scheduled_for"?: string,"sent_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reminder_logs_reminder_id_fkey"
+      columns: ["reminder_id"]
+isOneToOne: false
+      referencedRelation: "reminders"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"reminder_recipients": {
+                  Row: {
+                    "profile_id": string,"reminder_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "profile_id": string,"reminder_id": string
+                  }
+                  Update: {
+                    "profile_id"?: string,"reminder_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reminder_recipients_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "reminder_recipients_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reminder_recipients_reminder_id_fkey"
+      columns: ["reminder_id"]
+isOneToOne: false
+      referencedRelation: "reminders"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"reminders": {
+                  Row: {
+                    "category": Database["public"]['Enums']["reminder_category"],"completed_at": string | null,"completed_by": string | null,"created_at": string,"created_by": string,"custom_interval_days": number | null,"frequency": Database["public"]['Enums']["reminder_frequency"],"id": string,"last_sent_at": string | null,"link": string | null,"next_occurrence": number,"next_run_at": string | null,"notes": string | null,"notify_management": boolean,"remind_time": string,"start_date": string,"status": Database["public"]['Enums']["reminder_status"],"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category"?: Database["public"]['Enums']["reminder_category"],"completed_at"?: string | null,"completed_by"?: string | null,"created_at"?: string,"created_by": string,"custom_interval_days"?: number | null,"frequency"?: Database["public"]['Enums']["reminder_frequency"],"id"?: string,"last_sent_at"?: string | null,"link"?: string | null,"next_occurrence"?: number,"next_run_at"?: string | null,"notes"?: string | null,"notify_management"?: boolean,"remind_time"?: string,"start_date": string,"status"?: Database["public"]['Enums']["reminder_status"],"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "category"?: Database["public"]['Enums']["reminder_category"],"completed_at"?: string | null,"completed_by"?: string | null,"created_at"?: string,"created_by"?: string,"custom_interval_days"?: number | null,"frequency"?: Database["public"]['Enums']["reminder_frequency"],"id"?: string,"last_sent_at"?: string | null,"link"?: string | null,"next_occurrence"?: number,"next_run_at"?: string | null,"notes"?: string | null,"notify_management"?: boolean,"remind_time"?: string,"start_date"?: string,"status"?: Database["public"]['Enums']["reminder_status"],"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reminders_completed_by_fkey"
+      columns: ["completed_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "reminders_completed_by_fkey"
+      columns: ["completed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reminders_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "reminders_created_by_fkey"
+      columns: ["created_by"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -1214,16 +1304,36 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"tasks": {
+                },"task_reminders": {
                   Row: {
-                    "assigned_to": string,"completed_at": string | null,"created_at": string,"created_by": string,"customer_contact": string | null,"customer_message": string | null,"customer_message_at": string | null,"customer_name": string | null,"description": string | null,"due_date": string | null,"id": string,"internal_notes": string | null,"priority": Database["public"]['Enums']["task_priority"],"status": Database["public"]['Enums']["task_status"],"submitted_for_review_at": string | null,"title": string,"updated_at": string
+                    "deadline_at": string,"id": string,"kind": string,"recipients": (string)[],"sent_at": string,"slot": number,"task_id": string,"task_status": Database["public"]['Enums']["task_status"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "assigned_to": string,"completed_at"?: string | null,"created_at"?: string,"created_by": string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title": string,"updated_at"?: string
+                    "deadline_at": string,"id"?: string,"kind": string,"recipients"?: (string)[],"sent_at"?: string,"slot"?: number,"task_id": string,"task_status": Database["public"]['Enums']["task_status"]
                   }
                   Update: {
-                    "assigned_to"?: string,"completed_at"?: string | null,"created_at"?: string,"created_by"?: string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title"?: string,"updated_at"?: string
+                    "deadline_at"?: string,"id"?: string,"kind"?: string,"recipients"?: (string)[],"sent_at"?: string,"slot"?: number,"task_id"?: string,"task_status"?: Database["public"]['Enums']["task_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "task_reminders_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "tasks"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"tasks": {
+                  Row: {
+                    "assigned_to": string,"completed_at": string | null,"created_at": string,"created_by": string,"customer_contact": string | null,"customer_message": string | null,"customer_message_at": string | null,"customer_name": string | null,"description": string | null,"due_date": string | null,"due_time": string | null,"id": string,"internal_notes": string | null,"priority": Database["public"]['Enums']["task_priority"],"status": Database["public"]['Enums']["task_status"],"submitted_for_review_at": string | null,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assigned_to": string,"completed_at"?: string | null,"created_at"?: string,"created_by": string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"due_time"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "assigned_to"?: string,"completed_at"?: string | null,"created_at"?: string,"created_by"?: string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"due_time"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1298,10 +1408,16 @@ isOneToOne: false
 "can_view_partner":
 { Args: { "p_partner_id": string }; Returns: boolean
                            },
+"can_view_reminder":
+{ Args: { "p_id": string }; Returns: boolean
+                           },
 "can_view_task":
 { Args: { "p_task_id": string }; Returns: boolean
                            },
 "check_missing_attendance":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"check_task_reminders":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
 "claim_notification_deliveries":
@@ -1334,6 +1450,9 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"complete_reminder":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "emit_notification_event":
 { Args: { "p_actor_id": string,"p_body": string,"p_category": string,"p_dedupe_key": string,"p_event_type": string,"p_link": string,"p_recipients"?: (string)[],"p_refs"?: Json,"p_title": string }; Returns: string
                            },
@@ -1377,6 +1496,9 @@ isOneToOne: false
 "permission_leave_days":
 { Args: { "p_minutes": number }; Returns: number
                            },
+"process_due_reminders":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "profile_name":
 { Args: { "p_id": string }; Returns: string
                            },
@@ -1404,6 +1526,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"reminder_occurrence_at":
+{ Args: { "p_custom": number,"p_freq": Database["public"]['Enums']["reminder_frequency"],"p_n": number,"p_start": string,"p_time": string }; Returns: string
+                           },
 "safe_date":
 { Args: { "p_day": number,"p_month": number,"p_year": number }; Returns: string
                            },
@@ -1422,6 +1547,9 @@ isOneToOne: false
               "designation": string,"full_name": string,"id": string,"role": Database["public"]['Enums']["app_role"],"status": Database["public"]['Enums']["account_status"]
             }[]
                            },
+"task_deadline":
+{ Args: { "p_due_date": string,"p_due_time": string }; Returns: string
+                           },
 "task_status_counts":
 { Args: Record<PropertyKey, never>; Returns: {
               "assigned_to": string,"status": Database["public"]['Enums']["task_status"],"total": number
@@ -1438,7 +1566,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "account_status": "active"|"inactive","announcement_audience": "all"|"selected","announcement_status": "draft"|"published"|"archived","app_role": "super_admin"|"employee","attendance_event_type": "check_in"|"lunch_out"|"lunch_in"|"check_out","attendance_status": "in_progress"|"complete"|"pending_verification"|"verified"|"exception","b2b_business_status": "new_lead"|"contacted"|"discussion"|"mou_pending"|"mou_in_review"|"active"|"on_hold"|"closed","delivery_status": "pending"|"processing"|"sent"|"delivered"|"read"|"failed","event_category": "birthday"|"company_program"|"company_event"|"interview"|"guest_visit"|"business_meeting"|"special_occasion"|"other","event_status": "scheduled"|"completed"|"cancelled","finance_status": "pending"|"submitted"|"approved"|"rejected","meeting_status": "scheduled"|"in_progress"|"completed"|"cancelled","mou_status": "not_started"|"draft"|"sent"|"under_review"|"signed"|"expired"|"not_required","notification_channel": "whatsapp"|"website"|"push"|"sms"|"email","payment_method": "cash"|"upi"|"bank_transfer"|"card"|"cheque"|"other","permission_status": "pending"|"approved"|"rejected"|"cancelled","task_priority": "low"|"medium"|"high"|"urgent","task_status": "pending"|"in_progress"|"bidding"|"completed"|"blocked"
+            "account_status": "active"|"inactive","announcement_audience": "all"|"selected","announcement_status": "draft"|"published"|"archived","app_role": "super_admin"|"employee","attendance_event_type": "check_in"|"lunch_out"|"lunch_in"|"check_out","attendance_status": "in_progress"|"complete"|"pending_verification"|"verified"|"exception","b2b_business_status": "new_lead"|"contacted"|"discussion"|"mou_pending"|"mou_in_review"|"active"|"on_hold"|"closed","delivery_status": "pending"|"processing"|"sent"|"delivered"|"read"|"failed","event_category": "birthday"|"company_program"|"company_event"|"interview"|"guest_visit"|"business_meeting"|"special_occasion"|"other","event_status": "scheduled"|"completed"|"cancelled","finance_status": "pending"|"submitted"|"approved"|"rejected","meeting_status": "scheduled"|"in_progress"|"completed"|"cancelled","mou_status": "not_started"|"draft"|"sent"|"under_review"|"signed"|"expired"|"not_required","notification_channel": "whatsapp"|"website"|"push"|"sms"|"email","payment_method": "cash"|"upi"|"bank_transfer"|"card"|"cheque"|"other","permission_status": "pending"|"approved"|"rejected"|"cancelled","reminder_category": "bill_payment"|"meeting"|"employee_event"|"customer_follow_up"|"b2b_follow_up"|"company_activity"|"other","reminder_frequency": "once"|"daily"|"weekly"|"monthly"|"custom","reminder_status": "active"|"completed"|"disabled","task_priority": "low"|"medium"|"high"|"urgent","task_status": "pending"|"in_progress"|"bidding"|"completed"|"blocked"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1554,7 +1682,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "account_status": ["active", "inactive"],"announcement_audience": ["all", "selected"],"announcement_status": ["draft", "published", "archived"],"app_role": ["super_admin", "employee"],"attendance_event_type": ["check_in", "lunch_out", "lunch_in", "check_out"],"attendance_status": ["in_progress", "complete", "pending_verification", "verified", "exception"],"b2b_business_status": ["new_lead", "contacted", "discussion", "mou_pending", "mou_in_review", "active", "on_hold", "closed"],"delivery_status": ["pending", "processing", "sent", "delivered", "read", "failed"],"event_category": ["birthday", "company_program", "company_event", "interview", "guest_visit", "business_meeting", "special_occasion", "other"],"event_status": ["scheduled", "completed", "cancelled"],"finance_status": ["pending", "submitted", "approved", "rejected"],"meeting_status": ["scheduled", "in_progress", "completed", "cancelled"],"mou_status": ["not_started", "draft", "sent", "under_review", "signed", "expired", "not_required"],"notification_channel": ["whatsapp", "website", "push", "sms", "email"],"payment_method": ["cash", "upi", "bank_transfer", "card", "cheque", "other"],"permission_status": ["pending", "approved", "rejected", "cancelled"],"task_priority": ["low", "medium", "high", "urgent"],"task_status": ["pending", "in_progress", "bidding", "completed", "blocked"]
+            "account_status": ["active", "inactive"],"announcement_audience": ["all", "selected"],"announcement_status": ["draft", "published", "archived"],"app_role": ["super_admin", "employee"],"attendance_event_type": ["check_in", "lunch_out", "lunch_in", "check_out"],"attendance_status": ["in_progress", "complete", "pending_verification", "verified", "exception"],"b2b_business_status": ["new_lead", "contacted", "discussion", "mou_pending", "mou_in_review", "active", "on_hold", "closed"],"delivery_status": ["pending", "processing", "sent", "delivered", "read", "failed"],"event_category": ["birthday", "company_program", "company_event", "interview", "guest_visit", "business_meeting", "special_occasion", "other"],"event_status": ["scheduled", "completed", "cancelled"],"finance_status": ["pending", "submitted", "approved", "rejected"],"meeting_status": ["scheduled", "in_progress", "completed", "cancelled"],"mou_status": ["not_started", "draft", "sent", "under_review", "signed", "expired", "not_required"],"notification_channel": ["whatsapp", "website", "push", "sms", "email"],"payment_method": ["cash", "upi", "bank_transfer", "card", "cheque", "other"],"permission_status": ["pending", "approved", "rejected", "cancelled"],"reminder_category": ["bill_payment", "meeting", "employee_event", "customer_follow_up", "b2b_follow_up", "company_activity", "other"],"reminder_frequency": ["once", "daily", "weekly", "monthly", "custom"],"reminder_status": ["active", "completed", "disabled"],"task_priority": ["low", "medium", "high", "urgent"],"task_status": ["pending", "in_progress", "bidding", "completed", "blocked"]
           }
         }
 } as const

@@ -4,7 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { TaskStatusBadge } from "@/components/shared/status-badge";
 import { CustomerMessageDialog } from "./customer-message-dialog";
 import { PriorityBadge } from "./priority-badge";
-import { formatDate, formatDay, todayIn } from "@/lib/format";
+import { formatClock, formatDate, formatDay, todayIn } from "@/lib/format";
 import type { listTasks } from "@/lib/data/tasks";
 
 type Row = Awaited<ReturnType<typeof listTasks>>["tasks"][number];
@@ -14,11 +14,14 @@ export function TaskTable({
   names,
   timezone,
   showAssignee,
+  defaultDueTime = "18:30:00",
 }: {
   tasks: Row[];
   names: Map<string, string>;
   timezone: string;
   showAssignee: boolean;
+  /** Deadline time for tasks without a due time (Settings). */
+  defaultDueTime?: string;
 }) {
   if (tasks.length === 0) {
     return (
@@ -30,7 +33,8 @@ export function TaskTable({
     );
   }
 
-  const today = todayIn(timezone);
+  // "YYYY-MM-DD HH:MM" in the organisation timezone, comparable with deadlines.
+  const nowLocal = `${todayIn(timezone)} ${new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: timezone }).format(new Date())}`;
   return (
     <div className="overflow-hidden rounded-2xl border bg-card shadow-soft">
       <Table>
@@ -49,7 +53,8 @@ export function TaskTable({
         <TableBody>
           {tasks.map((t) => {
             const assignee = names.get(t.assigned_to) ?? "—";
-            const overdue = t.due_date && t.status !== "completed" && t.due_date < today;
+            const deadline = t.due_date ? `${t.due_date} ${(t.due_time ?? defaultDueTime).slice(0, 5)}` : null;
+            const overdue = deadline !== null && t.status !== "completed" && deadline < nowLocal;
             return (
               <TableRow key={t.id}>
                 <TableCell className="max-w-80 whitespace-normal">
@@ -67,7 +72,19 @@ export function TaskTable({
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground tabular-nums">{formatDate(t.created_at, timezone)}</TableCell>
                 <TableCell className={overdue ? "text-xs font-medium text-destructive tabular-nums" : "text-xs text-muted-foreground tabular-nums"}>
-                  {t.due_date ? formatDay(t.due_date) : "—"}
+                  {t.due_date ? (
+                    <>
+                      {formatDay(t.due_date)}
+                      <span className="block text-[11px]">{formatClock(t.due_time ?? defaultDueTime)}</span>
+                      {overdue && (
+                        <span className="mt-0.5 inline-flex rounded-full border border-destructive/25 bg-destructive/10 px-1.5 text-[10px] font-semibold">
+                          Overdue
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    "—"
+                  )}
                 </TableCell>
                 <TableCell>
                   <CustomerMessageDialog

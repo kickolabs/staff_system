@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Pencil, History, MessageSquareText, NotebookPen, Paperclip, UserRound, FileText } from "lucide-react";
+import { ArrowLeft, BellRing, Pencil, History, MessageSquareText, NotebookPen, Paperclip, UserRound, FileText } from "lucide-react";
 import { requireSession } from "@/lib/auth";
-import { getOrgTimezone, getTask, staffNameMap } from "@/lib/data/tasks";
+import { getDefaultDueTime, getOrgTimezone, getTask, staffNameMap } from "@/lib/data/tasks";
 import { SectionCard } from "@/components/dashboard/section-card";
 import { TaskStatusBadge } from "@/components/shared/status-badge";
 import { PriorityBadge } from "@/components/tasks/priority-badge";
@@ -16,7 +16,7 @@ import { AttachmentManager } from "@/components/shared/attachment-manager";
 import { getTaskAttachmentUrl } from "../actions";
 import { Button } from "@/components/ui/button";
 import { TASK_ACTIVITY_LABEL, TASK_STATUS_META, humanize } from "@/lib/constants";
-import { formatDateTime, formatDay } from "@/lib/format";
+import { formatClock, formatDateTime, formatDay } from "@/lib/format";
 
 export const metadata = { title: "Task details" };
 
@@ -27,9 +27,10 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
   if (!UUID.test(id)) notFound();
   const { profile, isSuperAdmin } = await requireSession();
 
-  const [result, names, timezone] = await Promise.all([getTask(id), staffNameMap(), getOrgTimezone()]);
+  const [result, names, timezone, defaultDueTime] = await Promise.all([getTask(id), staffNameMap(), getOrgTimezone(), getDefaultDueTime()]);
   if (!result) notFound(); // also when RLS hides it – never reveal that it exists
-  const { task, messages, attachments, activity } = result;
+  const { task, messages, attachments, activity, reminders } = result;
+  const dueTimeLabel = formatClock(task.due_time ?? defaultDueTime);
   const name = (uid: string | null) => (uid ? names.get(uid) ?? "Staff member" : "System");
   const canEdit = isSuperAdmin || task.assigned_to === profile.id;
 
@@ -46,7 +47,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <TaskStatusBadge status={task.status} />
               <PriorityBadge priority={task.priority} />
-              {task.due_date && <span className="text-xs text-muted-foreground">Due {formatDay(task.due_date)}</span>}
+              {task.due_date && <span className="text-xs text-muted-foreground">Due {formatDay(task.due_date)}, {dueTimeLabel}</span>}
             </div>
           </div>
           {canEdit && (
@@ -139,7 +140,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
                 ["Assigned Employee", name(task.assigned_to)],
                 ["Created By", name(task.created_by)],
                 ["Created Date", formatDateTime(task.created_at, timezone)],
-                ["Due Date", task.due_date ? formatDay(task.due_date) : "—"],
+                ["Deadline", task.due_date ? `${formatDay(task.due_date)}, ${dueTimeLabel}${task.due_time ? "" : " (default)"}` : "—"],
                 ["Last Updated", formatDateTime(task.updated_at, timezone)],
                 ["Completed", task.completed_at ? formatDateTime(task.completed_at, timezone) : "—"],
                 ["Submitted for Review", task.submitted_for_review_at ? formatDateTime(task.submitted_for_review_at, timezone) : "—"],
@@ -150,6 +151,25 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
                 </div>
               ))}
             </dl>
+          </SectionCard>
+
+          <SectionCard title={`Reminders sent (${reminders.length})`} icon={BellRing}>
+            {reminders.length === 0 ? (
+              <p className="px-5 py-4 text-sm text-muted-foreground">
+                {task.status === "completed" ? "Completed – no reminders." : task.due_date ? "None yet. Reminders start near the deadline." : "No deadline set."}
+              </p>
+            ) : (
+              <ul className="divide-y">
+                {reminders.map((r) => (
+                  <li key={r.id} className="flex items-center justify-between gap-2 px-5 py-2 text-xs">
+                    <span className={r.kind === "overdue" ? "font-medium text-destructive" : r.kind === "blocked" ? "font-medium text-muted-foreground" : "text-heading"}>
+                      {r.kind === "due_soon" ? "Due soon" : r.kind === "blocked" ? "Blocked past deadline" : `Overdue reminder ${r.slot + 1}`}
+                    </span>
+                    <span className="text-muted-foreground tabular-nums">{formatDateTime(r.sent_at, timezone)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </SectionCard>
 
           <SectionCard title="Activity history" icon={History}>
