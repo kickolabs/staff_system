@@ -29,6 +29,7 @@ function read(fd: FormData) {
     designation: get("designation"),
     department: get("department"),
     joining_date: get("joining_date"),
+    date_of_birth: get("date_of_birth"),
     role: get("role") || "employee",
     password: get("password"),
   };

@@ -4,6 +4,8 @@ import { AdminDashboard } from "@/components/dashboard/admin-dashboard";
 import { EmployeeDashboard } from "@/components/dashboard/employee-dashboard";
 import { RoleBadge } from "@/components/shared/role-badge";
 import { formatDate } from "@/lib/format";
+import { getBirthdays } from "@/lib/data/events";
+import { BirthdayBanner } from "@/components/dashboard/birthday-banner";
 
 export const metadata = { title: "Overview" };
 
@@ -11,6 +13,7 @@ export default async function OverviewPage() {
   const { profile, isSuperAdmin } = await requireSession();
 
   // Role decides WHICH dashboard renders; RLS decides WHAT data each can load.
+  const todaysBirthdays = (await getBirthdays()).filter((b) => b.days_remaining === 0);
   const content = isSuperAdmin ? (
     <AdminDashboard data={await getAdminDashboard()} />
   ) : (
@@ -30,6 +33,7 @@ export default async function OverviewPage() {
           <span>{profile.employee_id}</span>
         </div>
       </section>
+      <BirthdayBanner birthdays={todaysBirthdays} currentUserId={profile.id} />
       {content}
     </div>
   );

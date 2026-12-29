@@ -213,9 +213,9 @@ try {
     const ctx = await contextFor(ajay, VIEWPORTS.mobile);
     const page = await ctx.newPage();
     await page.goto(`${baseUrl}/settings`, { waitUntil: "networkidle" });
-    check("Employee opening Settings sees 'Access restricted'", page.url().includes("/forbidden") && (await page.getByText("Access restricted").count()) === 1);
+    check("Employee opening Settings sees 'Access restricted'", page.url().includes("/forbidden") && (await page.getByRole("heading", { name: "Access restricted" }).count()) === 1);
     await page.goto(`${baseUrl}/tasks/00000000-0000-4000-8000-000000000000`, { waitUntil: "networkidle" });
-    check("Unknown task shows a friendly 'not found'", (await page.getByText("Task not found").count()) === 1);
+    check("Unknown task shows a friendly 'not found'", (await page.getByRole("heading", { name: "Task not found" }).count()) === 1);
     await ctx.close();
   }
 } catch (e) {

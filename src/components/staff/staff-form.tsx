@@ -76,6 +76,9 @@ export function StaffForm({
           <Field label="Joining Date" htmlFor="joining_date" error={fe.joining_date}>
             <Input id="joining_date" name="joining_date" type="date" defaultValue={profile?.joining_date ?? ""} />
           </Field>
+          <Field label="Date of Birth" htmlFor="date_of_birth" error={fe.date_of_birth} hint="Used for birthday events (only day and month are shown to staff)">
+            <Input id="date_of_birth" name="date_of_birth" type="date" defaultValue={profile?.date_of_birth ?? ""} />
+          </Field>
           <Field
             label="Role"
             htmlFor="role"

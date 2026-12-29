@@ -29,6 +29,11 @@ const profileFields = {
     .trim()
     .transform((v) => (v === "" ? null : v))
     .refine((v) => v === null || /^\d{4}-\d{2}-\d{2}$/.test(v), "Enter a valid date"),
+  date_of_birth: z
+    .string()
+    .trim()
+    .transform((v) => (v === "" ? null : v))
+    .refine((v) => v === null || (/^\d{4}-\d{2}-\d{2}$/.test(v) && v > "1900-01-01" && v < new Date().toISOString().slice(0, 10)), "Enter a valid date of birth"),
   role: z.enum(["employee", "super_admin"]),
 };
 

@@ -18,7 +18,7 @@ export const metadata = { title: "Staff member" };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const FIELDS: Record<string, string> = {
   full_name: "Name", employee_id: "Employee ID", email: "Email", phone: "Phone", designation: "Designation",
-  department: "Department", joining_date: "Joining date", role: "Role", status: "Status", avatar_path: "Photo",
+  department: "Department", joining_date: "Joining date", date_of_birth: "Date of birth", role: "Role", status: "Status", avatar_path: "Photo",
 };
 
 function diff(o: Json, n: Json) {
@@ -76,6 +76,7 @@ export default async function StaffMemberPage({ params }: { params: Promise<{ id
                 ["Designation", p.designation ?? "—"],
                 ["Department", p.department ?? "—"],
                 ["Joining Date", p.joining_date ? formatDay(p.joining_date) : "—"],
+                ["Date of Birth", p.date_of_birth ? formatDay(p.date_of_birth) : "—"],
                 ["Account Created", formatDateTime(p.created_at, timezone)],
               ].map(([k, v]) => (
                 <div key={k}>

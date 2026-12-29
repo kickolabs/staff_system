@@ -312,6 +312,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"company_events": {
+                  Row: {
+                    "assigned_to": string | null,"audience": Database["public"]['Enums']["announcement_audience"],"category": Database["public"]['Enums']["event_category"],"created_at": string,"created_by": string,"description": string | null,"end_time": string | null,"event_date": string,"id": string,"location": string | null,"remarks": string | null,"start_time": string | null,"status": Database["public"]['Enums']["event_status"],"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assigned_to"?: string | null,"audience"?: Database["public"]['Enums']["announcement_audience"],"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by": string,"description"?: string | null,"end_time"?: string | null,"event_date": string,"id"?: string,"location"?: string | null,"remarks"?: string | null,"start_time"?: string | null,"status"?: Database["public"]['Enums']["event_status"],"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "assigned_to"?: string | null,"audience"?: Database["public"]['Enums']["announcement_audience"],"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string,"description"?: string | null,"end_time"?: string | null,"event_date"?: string,"id"?: string,"location"?: string | null,"remarks"?: string | null,"start_time"?: string | null,"status"?: Database["public"]['Enums']["event_status"],"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "company_events_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "company_events_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "company_events_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "company_events_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"employee_salary_details": {
                   Row: {
                     "created_at": string,"currency": string,"employee_id": string,"id": string,"monthly_salary": number,"remarks": string | null,"salary_effective_date": string,"updated_at": string,"updated_by": string | null,"working_days_per_month": number,"working_hours_per_day": number
@@ -383,6 +421,38 @@ isOneToOne: false
     },{
       foreignKeyName: "employee_salary_history_employee_id_fkey"
       columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"event_participants": {
+                  Row: {
+                    "created_at": string,"event_id": string,"profile_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"event_id": string,"profile_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"event_id"?: string,"profile_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "event_participants_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "company_events"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "event_participants_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "event_participants_profile_id_fkey"
+      columns: ["profile_id"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -932,14 +1002,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_path": string | null,"created_at": string,"department": string | null,"designation": string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date": string | null,"last_active_at": string | null,"phone": string | null,"role": Database["public"]['Enums']["app_role"],"status": Database["public"]['Enums']["account_status"],"updated_at": string
+                    "avatar_path": string | null,"created_at": string,"date_of_birth": string | null,"department": string | null,"designation": string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date": string | null,"last_active_at": string | null,"phone": string | null,"role": Database["public"]['Enums']["app_role"],"status": Database["public"]['Enums']["account_status"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_path"?: string | null,"created_at"?: string,"department"?: string | null,"designation"?: string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
+                    "avatar_path"?: string | null,"created_at"?: string,"date_of_birth"?: string | null,"department"?: string | null,"designation"?: string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
                   }
                   Update: {
-                    "avatar_path"?: string | null,"created_at"?: string,"department"?: string | null,"designation"?: string | null,"email"?: string,"employee_id"?: string,"full_name"?: string,"id"?: string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
+                    "avatar_path"?: string | null,"created_at"?: string,"date_of_birth"?: string | null,"department"?: string | null,"designation"?: string | null,"email"?: string,"employee_id"?: string,"full_name"?: string,"id"?: string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -1199,6 +1269,9 @@ isOneToOne: false
             "announce":
 { Args: { "p_id": string }; Returns: string
                            },
+"announce_birthdays":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "calculate_salary":
 { Args: { "p_employee": string,"p_month": string }; Returns: {
               "daily_salary": number,"employee_id": string,"half_day_salary": number,"has_salary": boolean,"hourly_salary": number,"leave_days": number,"monthly_salary": number,"net_salary": number,"permission_ids": (string)[],"salary_month": string,"total_deduction": number,"working_days_per_month": number,"working_hours_per_day": number
@@ -1212,6 +1285,9 @@ isOneToOne: false
                            },
 "can_view_announcement":
 { Args: { "p_announcement_id": string }; Returns: boolean
+                           },
+"can_view_event":
+{ Args: { "p_event_id": string }; Returns: boolean
                            },
 "can_view_financial":
 { Args: { "p_record_id": string }; Returns: boolean
@@ -1281,6 +1357,9 @@ isOneToOne: false
 "mark_all_notifications_read":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"notify_company_event":
+{ Args: { "p_event_id": string,"p_kind": string }; Returns: string
+                           },
 "org_format_date":
 { Args: { "p_ts": string }; Returns: string
                            },
@@ -1320,9 +1399,17 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"safe_date":
+{ Args: { "p_day": number,"p_month": number,"p_year": number }; Returns: string
+                           },
 "scheduled_jobs_status":
 { Args: Record<PropertyKey, never>; Returns: {
               "active": boolean,"jobname": string,"last_run_at": string,"last_status": string,"schedule": string
+            }[]
+                           },
+"staff_birthdays":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "avatar_path": string,"birth_day": number,"birth_month": number,"days_remaining": number,"full_name": string,"next_birthday": string,"profile_id": string
             }[]
                            },
 "staff_directory":
@@ -1346,7 +1433,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "account_status": "active"|"inactive","announcement_audience": "all"|"selected","announcement_status": "draft"|"published"|"archived","app_role": "super_admin"|"employee","attendance_event_type": "check_in"|"lunch_out"|"lunch_in"|"check_out","attendance_status": "in_progress"|"complete"|"pending_verification"|"verified"|"exception","b2b_business_status": "new_lead"|"contacted"|"discussion"|"mou_pending"|"mou_in_review"|"active"|"on_hold"|"closed","delivery_status": "pending"|"processing"|"sent"|"delivered"|"read"|"failed","finance_status": "pending"|"submitted"|"approved"|"rejected","meeting_status": "scheduled"|"in_progress"|"completed"|"cancelled","mou_status": "not_started"|"draft"|"sent"|"under_review"|"signed"|"expired"|"not_required","notification_channel": "whatsapp"|"website"|"push"|"sms"|"email","payment_method": "cash"|"upi"|"bank_transfer"|"card"|"cheque"|"other","permission_status": "pending"|"approved"|"rejected"|"cancelled","task_priority": "low"|"medium"|"high"|"urgent","task_status": "pending"|"in_progress"|"bidding"|"completed"|"blocked"
+            "account_status": "active"|"inactive","announcement_audience": "all"|"selected","announcement_status": "draft"|"published"|"archived","app_role": "super_admin"|"employee","attendance_event_type": "check_in"|"lunch_out"|"lunch_in"|"check_out","attendance_status": "in_progress"|"complete"|"pending_verification"|"verified"|"exception","b2b_business_status": "new_lead"|"contacted"|"discussion"|"mou_pending"|"mou_in_review"|"active"|"on_hold"|"closed","delivery_status": "pending"|"processing"|"sent"|"delivered"|"read"|"failed","event_category": "birthday"|"company_program"|"company_event"|"interview"|"guest_visit"|"business_meeting"|"special_occasion"|"other","event_status": "scheduled"|"completed"|"cancelled","finance_status": "pending"|"submitted"|"approved"|"rejected","meeting_status": "scheduled"|"in_progress"|"completed"|"cancelled","mou_status": "not_started"|"draft"|"sent"|"under_review"|"signed"|"expired"|"not_required","notification_channel": "whatsapp"|"website"|"push"|"sms"|"email","payment_method": "cash"|"upi"|"bank_transfer"|"card"|"cheque"|"other","permission_status": "pending"|"approved"|"rejected"|"cancelled","task_priority": "low"|"medium"|"high"|"urgent","task_status": "pending"|"in_progress"|"bidding"|"completed"|"blocked"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1462,7 +1549,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "account_status": ["active", "inactive"],"announcement_audience": ["all", "selected"],"announcement_status": ["draft", "published", "archived"],"app_role": ["super_admin", "employee"],"attendance_event_type": ["check_in", "lunch_out", "lunch_in", "check_out"],"attendance_status": ["in_progress", "complete", "pending_verification", "verified", "exception"],"b2b_business_status": ["new_lead", "contacted", "discussion", "mou_pending", "mou_in_review", "active", "on_hold", "closed"],"delivery_status": ["pending", "processing", "sent", "delivered", "read", "failed"],"finance_status": ["pending", "submitted", "approved", "rejected"],"meeting_status": ["scheduled", "in_progress", "completed", "cancelled"],"mou_status": ["not_started", "draft", "sent", "under_review", "signed", "expired", "not_required"],"notification_channel": ["whatsapp", "website", "push", "sms", "email"],"payment_method": ["cash", "upi", "bank_transfer", "card", "cheque", "other"],"permission_status": ["pending", "approved", "rejected", "cancelled"],"task_priority": ["low", "medium", "high", "urgent"],"task_status": ["pending", "in_progress", "bidding", "completed", "blocked"]
+            "account_status": ["active", "inactive"],"announcement_audience": ["all", "selected"],"announcement_status": ["draft", "published", "archived"],"app_role": ["super_admin", "employee"],"attendance_event_type": ["check_in", "lunch_out", "lunch_in", "check_out"],"attendance_status": ["in_progress", "complete", "pending_verification", "verified", "exception"],"b2b_business_status": ["new_lead", "contacted", "discussion", "mou_pending", "mou_in_review", "active", "on_hold", "closed"],"delivery_status": ["pending", "processing", "sent", "delivered", "read", "failed"],"event_category": ["birthday", "company_program", "company_event", "interview", "guest_visit", "business_meeting", "special_occasion", "other"],"event_status": ["scheduled", "completed", "cancelled"],"finance_status": ["pending", "submitted", "approved", "rejected"],"meeting_status": ["scheduled", "in_progress", "completed", "cancelled"],"mou_status": ["not_started", "draft", "sent", "under_review", "signed", "expired", "not_required"],"notification_channel": ["whatsapp", "website", "push", "sms", "email"],"payment_method": ["cash", "upi", "bank_transfer", "card", "cheque", "other"],"permission_status": ["pending", "approved", "rejected", "cancelled"],"task_priority": ["low", "medium", "high", "urgent"],"task_status": ["pending", "in_progress", "bidding", "completed", "blocked"]
           }
         }
 } as const

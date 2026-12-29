@@ -40,6 +40,7 @@ export const NOTIFICATION_EVENT_GROUPS: { group: string; events: [string, string
       ["attendance.missing_check_in", "Missing check-in alert"],
       ["attendance.missing_lunch_in", "Missing lunch-in alert"],
       ["attendance.missing_check_out", "Missing check-out alert"],
+      ["attendance.permission_requested", "Permission requested"],
     ],
   },
   {
@@ -61,6 +62,12 @@ export const NOTIFICATION_EVENT_GROUPS: { group: string; events: [string, string
       ["meeting.cancelled", "Meeting cancelled"],
       ["meeting.participant_added", "Participant added"],
       ["meeting.notes_submitted", "Meeting notes submitted"],
+    ],
+  },
+  {
+    group: "Events",
+    events: [
+      ["event.birthday", "Staff birthdays"],
     ],
   },
   {
