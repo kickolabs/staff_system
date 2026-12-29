@@ -908,6 +908,12 @@ isOneToOne: false
       foreignKeyName: "notification_events_task_id_fkey"
       columns: ["task_id"]
 isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notification_events_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
       referencedRelation: "tasks"
       referencedColumns: ["id"]
     }
@@ -1350,6 +1356,12 @@ isOneToOne: false
       foreignKeyName: "task_activity_logs_task_id_fkey"
       columns: ["task_id"]
 isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_activity_logs_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
       referencedRelation: "tasks"
       referencedColumns: ["id"]
     }
@@ -1370,6 +1382,12 @@ isOneToOne: false
       foreignKeyName: "task_attachments_task_id_fkey"
       columns: ["task_id"]
 isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_attachments_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
       referencedRelation: "tasks"
       referencedColumns: ["id"]
     },{
@@ -1383,6 +1401,44 @@ isOneToOne: false
       columns: ["uploaded_by"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"task_completion_history": {
+                  Row: {
+                    "assigned_at": string,"completed_at": string,"created_at": string,"deadline_at": string | null,"employee_id": string | null,"id": string,"minutes_late": number,"reopened_at": string | null,"result": string,"task_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assigned_at": string,"completed_at": string,"created_at"?: string,"deadline_at"?: string | null,"employee_id"?: string | null,"id"?: string,"minutes_late"?: number,"reopened_at"?: string | null,"result": string,"task_id": string
+                  }
+                  Update: {
+                    "assigned_at"?: string,"completed_at"?: string,"created_at"?: string,"deadline_at"?: string | null,"employee_id"?: string | null,"id"?: string,"minutes_late"?: number,"reopened_at"?: string | null,"result"?: string,"task_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "task_completion_history_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "task_completion_history_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_completion_history_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_completion_history_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "tasks"
       referencedColumns: ["id"]
     }
                   ]
@@ -1414,6 +1470,12 @@ isOneToOne: false
       foreignKeyName: "task_messages_task_id_fkey"
       columns: ["task_id"]
 isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_messages_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
       referencedRelation: "tasks"
       referencedColumns: ["id"]
     }
@@ -1434,20 +1496,26 @@ isOneToOne: false
       foreignKeyName: "task_reminders_task_id_fkey"
       columns: ["task_id"]
 isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_reminders_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
       referencedRelation: "tasks"
       referencedColumns: ["id"]
     }
                   ]
                 },"tasks": {
                   Row: {
-                    "assigned_to": string,"completed_at": string | null,"created_at": string,"created_by": string,"customer_contact": string | null,"customer_message": string | null,"customer_message_at": string | null,"customer_name": string | null,"description": string | null,"due_date": string | null,"due_time": string | null,"id": string,"internal_notes": string | null,"priority": Database["public"]['Enums']["task_priority"],"status": Database["public"]['Enums']["task_status"],"submitted_for_review_at": string | null,"title": string,"updated_at": string
+                    "assigned_at": string,"assigned_to": string,"completed_at": string | null,"created_at": string,"created_by": string,"customer_contact": string | null,"customer_message": string | null,"customer_message_at": string | null,"customer_name": string | null,"description": string | null,"due_date": string | null,"due_time": string | null,"id": string,"internal_notes": string | null,"priority": Database["public"]['Enums']["task_priority"],"status": Database["public"]['Enums']["task_status"],"submitted_for_review_at": string | null,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "assigned_to": string,"completed_at"?: string | null,"created_at"?: string,"created_by": string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"due_time"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title": string,"updated_at"?: string
+                    "assigned_at"?: string,"assigned_to": string,"completed_at"?: string | null,"created_at"?: string,"created_by": string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"due_time"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "assigned_to"?: string,"completed_at"?: string | null,"created_at"?: string,"created_by"?: string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"due_time"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title"?: string,"updated_at"?: string
+                    "assigned_at"?: string,"assigned_to"?: string,"completed_at"?: string | null,"created_at"?: string,"created_by"?: string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"due_time"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1486,6 +1554,38 @@ isOneToOne: false
                   ComputedFields: never
                   Relationships: [
                     
+                  ]
+                },"task_performance": {
+                  Row: {
+                    "assigned_at": string,"assigned_to": string,"completed_at": string | null,"completion_deadline_at": string | null,"created_at": string,"created_by": string,"customer_contact": string | null,"customer_message": string | null,"customer_message_at": string | null,"customer_name": string | null,"deadline_at": string | null,"description": string | null,"due_date": string | null,"due_time": string | null,"id": string,"internal_notes": string | null,"minutes_late": number | null,"priority": Database["public"]['Enums']["task_priority"],"result": string | null,"status": Database["public"]['Enums']["task_status"],"title": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "tasks_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "tasks_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "tasks_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "tasks_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 }
           }
@@ -1578,6 +1678,9 @@ isOneToOne: false
       } },
 "complete_reminder":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"completion_result":
+{ Args: { "p_completed": string,"p_deadline": string }; Returns: string
                            },
 "emit_notification_event":
 { Args: { "p_actor_id": string,"p_body": string,"p_category": string,"p_dedupe_key": string,"p_event_type": string,"p_link": string,"p_recipients"?: (string)[],"p_refs"?: Json,"p_title": string }; Returns: string
@@ -1678,6 +1781,11 @@ isOneToOne: false
                            },
 "task_deadline":
 { Args: { "p_due_date": string,"p_due_time": string }; Returns: string
+                           },
+"task_performance_counts":
+{ Args: { "p_from"?: string,"p_to"?: string }; Returns: {
+              "assigned_to": string,"result": string,"total": number
+            }[]
                            },
 "task_status_counts":
 { Args: Record<PropertyKey, never>; Returns: {

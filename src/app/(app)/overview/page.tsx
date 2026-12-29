@@ -3,7 +3,11 @@ import { getAdminDashboard, getEmployeeDashboard } from "@/lib/data/dashboard";
 import { AdminDashboard } from "@/components/dashboard/admin-dashboard";
 import { EmployeeDashboard } from "@/components/dashboard/employee-dashboard";
 import { RoleBadge } from "@/components/shared/role-badge";
-import { formatDate } from "@/lib/format";
+import { formatDate, todayIn } from "@/lib/format";
+import { getOrgTimezone } from "@/lib/data/tasks";
+import { getPerformanceCounts } from "@/lib/data/performance";
+import { PerformancePanel } from "@/components/dashboard/performance-panel";
+import { monthLabel } from "@/lib/performance";
 import { getBirthdays } from "@/lib/data/events";
 import { BirthdayBanner } from "@/components/dashboard/birthday-banner";
 
@@ -14,6 +18,8 @@ export default async function OverviewPage() {
 
   // Role decides WHICH dashboard renders; RLS decides WHAT data each can load.
   const todaysBirthdays = (await getBirthdays()).filter((b) => b.days_remaining === 0);
+  const month = todayIn(await getOrgTimezone()).slice(0, 7);
+  const perf = await getPerformanceCounts(`${month}-01`, null);
   const content = isSuperAdmin ? (
     <AdminDashboard data={await getAdminDashboard()} />
   ) : (
@@ -34,6 +40,7 @@ export default async function OverviewPage() {
         </div>
       </section>
       <BirthdayBanner birthdays={todaysBirthdays} currentUserId={profile.id} />
+      <PerformancePanel counts={perf.counts} month={month} monthLabel={monthLabel(month)} personal={!isSuperAdmin} />
       {content}
     </div>
   );

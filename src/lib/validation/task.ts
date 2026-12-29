@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { TASK_STATUSES } from "@/lib/constants";
+import { isPerformanceResult, type PerformanceResult } from "@/lib/performance";
 
 export const TASK_PRIORITIES = ["low", "medium", "high", "urgent"] as const;
 export type TaskPriority = (typeof TASK_PRIORITIES)[number];
@@ -62,6 +63,8 @@ export type TaskFilters = {
   from: string | null;
   to: string | null;
   q: string | null;
+  /** Performance result (view task_performance): timely | late | pending | overdue | blocked. */
+  perf: PerformanceResult | null;
   page: number;
 };
 
@@ -88,6 +91,7 @@ export function parseTaskFilters(sp: Record<string, string | string[] | undefine
     from: from && isoDate.test(from) ? from : null,
     to: to && isoDate.test(to) ? to : null,
     q: one("q"),
+    perf: isPerformanceResult(one("perf")) ? (one("perf") as PerformanceResult) : null,
     page: Number.isFinite(page) && page > 0 ? Math.min(page, 10000) : 1,
   };
 }

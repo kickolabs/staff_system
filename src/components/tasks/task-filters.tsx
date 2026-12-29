@@ -6,6 +6,7 @@ import { NativeSelect } from "@/components/shared/form-fields";
 import { TASK_STATUSES, TASK_STATUS_META, humanize } from "@/lib/constants";
 import { TASK_PRIORITIES, type TaskFilters } from "@/lib/validation/task";
 import { cn } from "@/lib/utils";
+import { PERFORMANCE_META, PERFORMANCE_RESULTS } from "@/lib/performance";
 
 /** Builds /tasks URLs that keep the other active filters. */
 export function tasksHref(filters: TaskFilters, patch: Partial<Record<keyof TaskFilters, string | null>>) {
@@ -18,6 +19,7 @@ export function tasksHref(filters: TaskFilters, patch: Partial<Record<keyof Task
     from: filters.from,
     to: filters.to,
     q: filters.q,
+    perf: filters.perf,
     ...patch,
   };
   for (const [k, v] of Object.entries(merged)) if (v) sp.set(k, v);
@@ -65,7 +67,7 @@ export function TaskFilterForm({
   employees: { id: string; full_name: string }[];
   showEmployee: boolean;
 }) {
-  const hasExtra = Boolean(filters.employee || filters.customer || filters.priority || filters.from || filters.to || filters.q);
+  const hasExtra = Boolean(filters.employee || filters.customer || filters.priority || filters.from || filters.to || filters.q || filters.perf);
   return (
     <form method="get" action="/tasks" className="rounded-2xl border bg-card p-4 shadow-soft" role="search">
       {filters.status !== "all" && <input type="hidden" name="status" value={filters.status} />}
@@ -115,9 +117,20 @@ export function TaskFilterForm({
           </label>
         </div>
       </div>
-      <div className="mt-3 flex items-center justify-end gap-2">
+      <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+        <label className="mr-auto w-full sm:w-56">
+          <span className="sr-only">Performance result</span>
+          <NativeSelect name="perf" defaultValue={filters.perf ?? ""}>
+            <option value="">Any result</option>
+            {PERFORMANCE_RESULTS.map((r) => (
+              <option key={r} value={r}>
+                {PERFORMANCE_META[r].label}
+              </option>
+            ))}
+          </NativeSelect>
+        </label>
         {hasExtra && (
-          <Button variant="ghost" size="sm" render={<Link href={tasksHref(filters, { employee: null, customer: null, priority: null, from: null, to: null, q: null })} />} nativeButton={false}>
+          <Button variant="ghost" size="sm" render={<Link href={tasksHref(filters, { employee: null, customer: null, priority: null, from: null, to: null, q: null, perf: null })} />} nativeButton={false}>
             <X /> Clear filters
           </Button>
         )}
