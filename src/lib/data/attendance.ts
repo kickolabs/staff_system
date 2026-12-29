@@ -99,6 +99,28 @@ export async function listExceptions(employee: string | null) {
   return data ?? [];
 }
 
+/** Permission requests (RLS: employees get their own; Management gets all). */
+export async function listPermissions(f: { employee: string | null; status: string | null; month: string | null; limit?: number }) {
+  const supabase = await createClient();
+  let q = supabase
+    .from("permission_requests")
+    .select("id, employee_id, permission_date, start_time, end_time, duration_minutes, leave_days, leave_days_override, reason, status, created_at")
+    .order("permission_date", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(f.limit ?? 200);
+  if (f.employee) q = q.eq("employee_id", f.employee);
+  if (f.status) q = q.eq("status", f.status as "pending" | "approved" | "rejected" | "cancelled");
+  if (f.month) {
+    const first = `${f.month}-01`;
+    const d = new Date(`${first}T12:00:00Z`);
+    d.setUTCMonth(d.getUTCMonth() + 1);
+    q = q.gte("permission_date", first).lt("permission_date", d.toISOString().slice(0, 10));
+  }
+  const { data, error } = await q;
+  fail("permission requests", error);
+  return (data ?? []).map((r) => ({ ...r, leave_days: Number(r.leave_days), leave_days_override: r.leave_days_override === null ? null : Number(r.leave_days_override) }));
+}
+
 /** One day's record with its events; audit trail is returned for Management (RLS). */
 export async function getAttendanceRecord(id: string) {
   const supabase = await createClient();

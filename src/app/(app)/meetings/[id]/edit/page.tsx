@@ -6,6 +6,7 @@ import { getMeeting } from "@/lib/data/meetings";
 import { getOrgTimezone, getStaffDirectory } from "@/lib/data/tasks";
 import { MeetingForm } from "@/components/meetings/meeting-form";
 import { todayIn } from "@/lib/format";
+import { loadGoogleConfig } from "@/lib/google-meet";
 
 export const metadata = { title: "Edit meeting" };
 
@@ -33,6 +34,7 @@ export default async function EditMeetingPage({ params }: { params: Promise<{ id
         staff={staff.filter((s) => s.status === "active")}
         currentUserId={profile.id}
         today={todayIn(timezone)}
+        googleReady={loadGoogleConfig() !== null}
       />
     </div>
   );

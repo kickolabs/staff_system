@@ -312,6 +312,266 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"bill_attachments": {
+                  Row: {
+                    "bill_id": string,"created_at": string,"file_name": string,"id": string,"mime_type": string,"size_bytes": number,"storage_path": string,"uploaded_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bill_id": string,"created_at"?: string,"file_name": string,"id"?: string,"mime_type": string,"size_bytes": number,"storage_path": string,"uploaded_by"?: string | null
+                  }
+                  Update: {
+                    "bill_id"?: string,"created_at"?: string,"file_name"?: string,"id"?: string,"mime_type"?: string,"size_bytes"?: number,"storage_path"?: string,"uploaded_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bill_attachments_bill_id_fkey"
+      columns: ["bill_id"]
+isOneToOne: false
+      referencedRelation: "bill_records"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bill_attachments_uploaded_by_fkey"
+      columns: ["uploaded_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "bill_attachments_uploaded_by_fkey"
+      columns: ["uploaded_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"bill_payment_history": {
+                  Row: {
+                    "amount_paid": number,"bill_id": string,"created_at": string,"cycle_due_date": string,"cycle_index": number,"id": string,"paid_on": string,"payment_method": Database["public"]['Enums']["payment_method"] | null,"recorded_by": string | null,"reference_number": string | null,"remarks": string | null,"review_remarks": string | null,"status": Database["public"]['Enums']["bill_payment_status"],"verified_at": string | null,"verified_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_paid": number,"bill_id": string,"created_at"?: string,"cycle_due_date": string,"cycle_index": number,"id"?: string,"paid_on": string,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"recorded_by"?: string | null,"reference_number"?: string | null,"remarks"?: string | null,"review_remarks"?: string | null,"status": Database["public"]['Enums']["bill_payment_status"],"verified_at"?: string | null,"verified_by"?: string | null
+                  }
+                  Update: {
+                    "amount_paid"?: number,"bill_id"?: string,"created_at"?: string,"cycle_due_date"?: string,"cycle_index"?: number,"id"?: string,"paid_on"?: string,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"recorded_by"?: string | null,"reference_number"?: string | null,"remarks"?: string | null,"review_remarks"?: string | null,"status"?: Database["public"]['Enums']["bill_payment_status"],"verified_at"?: string | null,"verified_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bill_payment_history_bill_id_fkey"
+      columns: ["bill_id"]
+isOneToOne: false
+      referencedRelation: "bill_records"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bill_payment_history_recorded_by_fkey"
+      columns: ["recorded_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "bill_payment_history_recorded_by_fkey"
+      columns: ["recorded_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bill_payment_history_verified_by_fkey"
+      columns: ["verified_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "bill_payment_history_verified_by_fkey"
+      columns: ["verified_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"bill_records": {
+                  Row: {
+                    "account_number": string | null,"amount": number,"anchor_due_date": string,"assigned_to": string | null,"bill_name": string,"billing_date": string | null,"billing_lead_days": number,"category": Database["public"]['Enums']["bill_category"],"created_at": string,"created_by": string,"currency": string,"custom_interval_months": number | null,"cycle_index": number,"cycle_status": Database["public"]['Enums']["bill_cycle_status"],"due_date": string,"frequency": Database["public"]['Enums']["bill_frequency"],"id": string,"is_active": boolean,"payment_method": Database["public"]['Enums']["payment_method"] | null,"provider_name": string | null,"reference_number": string | null,"remarks": string | null,"reminder_days_before": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "account_number"?: string | null,"amount": number,"anchor_due_date": string,"assigned_to"?: string | null,"bill_name": string,"billing_date"?: string | null,"billing_lead_days"?: number,"category"?: Database["public"]['Enums']["bill_category"],"created_at"?: string,"created_by": string,"currency"?: string,"custom_interval_months"?: number | null,"cycle_index"?: number,"cycle_status"?: Database["public"]['Enums']["bill_cycle_status"],"due_date": string,"frequency"?: Database["public"]['Enums']["bill_frequency"],"id"?: string,"is_active"?: boolean,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"provider_name"?: string | null,"reference_number"?: string | null,"remarks"?: string | null,"reminder_days_before"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "account_number"?: string | null,"amount"?: number,"anchor_due_date"?: string,"assigned_to"?: string | null,"bill_name"?: string,"billing_date"?: string | null,"billing_lead_days"?: number,"category"?: Database["public"]['Enums']["bill_category"],"created_at"?: string,"created_by"?: string,"currency"?: string,"custom_interval_months"?: number | null,"cycle_index"?: number,"cycle_status"?: Database["public"]['Enums']["bill_cycle_status"],"due_date"?: string,"frequency"?: Database["public"]['Enums']["bill_frequency"],"id"?: string,"is_active"?: boolean,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"provider_name"?: string | null,"reference_number"?: string | null,"remarks"?: string | null,"reminder_days_before"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bill_records_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "bill_records_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bill_records_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "bill_records_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"company_events": {
+                  Row: {
+                    "assigned_to": string | null,"audience": Database["public"]['Enums']["announcement_audience"],"category": Database["public"]['Enums']["event_category"],"created_at": string,"created_by": string,"description": string | null,"end_time": string | null,"event_date": string,"id": string,"location": string | null,"remarks": string | null,"start_time": string | null,"status": Database["public"]['Enums']["event_status"],"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assigned_to"?: string | null,"audience"?: Database["public"]['Enums']["announcement_audience"],"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by": string,"description"?: string | null,"end_time"?: string | null,"event_date": string,"id"?: string,"location"?: string | null,"remarks"?: string | null,"start_time"?: string | null,"status"?: Database["public"]['Enums']["event_status"],"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "assigned_to"?: string | null,"audience"?: Database["public"]['Enums']["announcement_audience"],"category"?: Database["public"]['Enums']["event_category"],"created_at"?: string,"created_by"?: string,"description"?: string | null,"end_time"?: string | null,"event_date"?: string,"id"?: string,"location"?: string | null,"remarks"?: string | null,"start_time"?: string | null,"status"?: Database["public"]['Enums']["event_status"],"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "company_events_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "company_events_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "company_events_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "company_events_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"employee_salary_details": {
+                  Row: {
+                    "created_at": string,"currency": string,"employee_id": string,"id": string,"monthly_salary": number,"remarks": string | null,"salary_effective_date": string,"updated_at": string,"updated_by": string | null,"working_days_per_month": number,"working_hours_per_day": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"currency"?: string,"employee_id": string,"id"?: string,"monthly_salary": number,"remarks"?: string | null,"salary_effective_date": string,"updated_at"?: string,"updated_by"?: string | null,"working_days_per_month"?: number,"working_hours_per_day"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"currency"?: string,"employee_id"?: string,"id"?: string,"monthly_salary"?: number,"remarks"?: string | null,"salary_effective_date"?: string,"updated_at"?: string,"updated_by"?: string | null,"working_days_per_month"?: number,"working_hours_per_day"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "employee_salary_details_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: true
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "employee_salary_details_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "employee_salary_details_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "employee_salary_details_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"employee_salary_history": {
+                  Row: {
+                    "changed_by": string | null,"created_at": string,"employee_id": string,"id": string,"monthly_salary": number,"salary_effective_date": string,"working_days_per_month": number,"working_hours_per_day": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "changed_by"?: string | null,"created_at"?: string,"employee_id": string,"id"?: string,"monthly_salary": number,"salary_effective_date": string,"working_days_per_month": number,"working_hours_per_day": number
+                  }
+                  Update: {
+                    "changed_by"?: string | null,"created_at"?: string,"employee_id"?: string,"id"?: string,"monthly_salary"?: number,"salary_effective_date"?: string,"working_days_per_month"?: number,"working_hours_per_day"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "employee_salary_history_changed_by_fkey"
+      columns: ["changed_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "employee_salary_history_changed_by_fkey"
+      columns: ["changed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "employee_salary_history_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "employee_salary_history_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"event_participants": {
+                  Row: {
+                    "created_at": string,"event_id": string,"profile_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"event_id": string,"profile_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"event_id"?: string,"profile_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "event_participants_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: false
+      referencedRelation: "company_events"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "event_participants_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "event_participants_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"financial_attachments": {
                   Row: {
                     "created_at": string,"file_name": string,"id": string,"mime_type": string,"record_id": string,"size_bytes": number,"storage_path": string,"uploaded_by": string | null
@@ -492,14 +752,14 @@ isOneToOne: false
                   ]
                 },"meetings": {
                   Row: {
-                    "created_at": string,"created_by": string,"description": string | null,"end_time": string,"id": string,"location": string | null,"meeting_date": string,"meeting_link": string | null,"notes": string | null,"start_time": string,"status": Database["public"]['Enums']["meeting_status"],"title": string,"updated_at": string
+                    "created_at": string,"created_by": string,"description": string | null,"end_time": string,"google_event_id": string | null,"id": string,"location": string | null,"meeting_date": string,"meeting_link": string | null,"notes": string | null,"platform": string,"start_time": string,"status": Database["public"]['Enums']["meeting_status"],"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by": string,"description"?: string | null,"end_time": string,"id"?: string,"location"?: string | null,"meeting_date": string,"meeting_link"?: string | null,"notes"?: string | null,"start_time": string,"status"?: Database["public"]['Enums']["meeting_status"],"title": string,"updated_at"?: string
+                    "created_at"?: string,"created_by": string,"description"?: string | null,"end_time": string,"google_event_id"?: string | null,"id"?: string,"location"?: string | null,"meeting_date": string,"meeting_link"?: string | null,"notes"?: string | null,"platform"?: string,"start_time": string,"status"?: Database["public"]['Enums']["meeting_status"],"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string,"description"?: string | null,"end_time"?: string,"id"?: string,"location"?: string | null,"meeting_date"?: string,"meeting_link"?: string | null,"notes"?: string | null,"start_time"?: string,"status"?: Database["public"]['Enums']["meeting_status"],"title"?: string,"updated_at"?: string
+                    "created_at"?: string,"created_by"?: string,"description"?: string | null,"end_time"?: string,"google_event_id"?: string | null,"id"?: string,"location"?: string | null,"meeting_date"?: string,"meeting_link"?: string | null,"notes"?: string | null,"platform"?: string,"start_time"?: string,"status"?: Database["public"]['Enums']["meeting_status"],"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -648,6 +908,12 @@ isOneToOne: false
       foreignKeyName: "notification_events_task_id_fkey"
       columns: ["task_id"]
 isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notification_events_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
       referencedRelation: "tasks"
       referencedColumns: ["id"]
     }
@@ -758,17 +1024,87 @@ isOneToOne: false
                   ]
                 },"org_settings": {
                   Row: {
-                    "attendance_reminder_time": string,"check_in_alert_time": string,"created_at": string,"expected_check_in": string,"expected_check_out": string,"expected_lunch_in": string,"expected_lunch_out": string,"id": boolean,"organisation_name": string,"portal_url": string,"reminder_interval_minutes": number,"timezone": string,"updated_at": string,"working_days": (number)[]
+                    "attendance_reminder_time": string,"check_in_alert_time": string,"created_at": string,"default_task_due_time": string,"expected_check_in": string,"expected_check_out": string,"expected_lunch_in": string,"expected_lunch_out": string,"id": boolean,"organisation_name": string,"portal_url": string,"reminder_interval_minutes": number,"task_due_soon_hours": number,"task_reminder_interval_hours": number,"timezone": string,"updated_at": string,"working_days": (number)[]
                   }
                   ComputedFields: never
                   Insert: {
-                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
+                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"default_task_due_time"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"task_due_soon_hours"?: number,"task_reminder_interval_hours"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
                   }
                   Update: {
-                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
+                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"default_task_due_time"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"task_due_soon_hours"?: number,"task_reminder_interval_hours"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
                   }
                   Relationships: [
                     
+                  ]
+                },"permission_approval_history": {
+                  Row: {
+                    "action": string,"actor_id": string | null,"created_at": string,"details": NonNullable<Json>,"from_status": Database["public"]['Enums']["permission_status"] | null,"id": string,"request_id": string,"to_status": Database["public"]['Enums']["permission_status"] | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"actor_id"?: string | null,"created_at"?: string,"details"?: NonNullable<Json>,"from_status"?: Database["public"]['Enums']["permission_status"] | null,"id"?: string,"request_id": string,"to_status"?: Database["public"]['Enums']["permission_status"] | null
+                  }
+                  Update: {
+                    "action"?: string,"actor_id"?: string | null,"created_at"?: string,"details"?: NonNullable<Json>,"from_status"?: Database["public"]['Enums']["permission_status"] | null,"id"?: string,"request_id"?: string,"to_status"?: Database["public"]['Enums']["permission_status"] | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "permission_approval_history_actor_id_fkey"
+      columns: ["actor_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "permission_approval_history_actor_id_fkey"
+      columns: ["actor_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "permission_approval_history_request_id_fkey"
+      columns: ["request_id"]
+isOneToOne: false
+      referencedRelation: "permission_requests"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"permission_requests": {
+                  Row: {
+                    "admin_remarks": string | null,"created_at": string,"duration_minutes": number,"employee_id": string,"end_time": string,"id": string,"leave_days": number,"leave_days_override": number | null,"permission_date": string,"reason": string,"remarks": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"start_time": string,"status": Database["public"]['Enums']["permission_status"],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "admin_remarks"?: string | null,"created_at"?: string,"duration_minutes"?: number,"employee_id": string,"end_time": string,"id"?: string,"leave_days"?: number,"leave_days_override"?: number | null,"permission_date": string,"reason": string,"remarks"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"start_time": string,"status"?: Database["public"]['Enums']["permission_status"],"updated_at"?: string
+                  }
+                  Update: {
+                    "admin_remarks"?: string | null,"created_at"?: string,"duration_minutes"?: number,"employee_id"?: string,"end_time"?: string,"id"?: string,"leave_days"?: number,"leave_days_override"?: number | null,"permission_date"?: string,"reason"?: string,"remarks"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"start_time"?: string,"status"?: Database["public"]['Enums']["permission_status"],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "permission_requests_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "permission_requests_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "permission_requests_reviewed_by_fkey"
+      columns: ["reviewed_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "permission_requests_reviewed_by_fkey"
+      columns: ["reviewed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"permissions": {
                   Row: {
@@ -786,14 +1122,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_path": string | null,"created_at": string,"department": string | null,"designation": string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date": string | null,"last_active_at": string | null,"phone": string | null,"role": Database["public"]['Enums']["app_role"],"status": Database["public"]['Enums']["account_status"],"updated_at": string
+                    "avatar_path": string | null,"created_at": string,"date_of_birth": string | null,"department": string | null,"designation": string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date": string | null,"last_active_at": string | null,"phone": string | null,"role": Database["public"]['Enums']["app_role"],"status": Database["public"]['Enums']["account_status"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_path"?: string | null,"created_at"?: string,"department"?: string | null,"designation"?: string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
+                    "avatar_path"?: string | null,"created_at"?: string,"date_of_birth"?: string | null,"department"?: string | null,"designation"?: string | null,"email": string,"employee_id": string,"full_name": string,"id": string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
                   }
                   Update: {
-                    "avatar_path"?: string | null,"created_at"?: string,"department"?: string | null,"designation"?: string | null,"email"?: string,"employee_id"?: string,"full_name"?: string,"id"?: string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
+                    "avatar_path"?: string | null,"created_at"?: string,"date_of_birth"?: string | null,"department"?: string | null,"designation"?: string | null,"email"?: string,"employee_id"?: string,"full_name"?: string,"id"?: string,"joining_date"?: string | null,"last_active_at"?: string | null,"phone"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"status"?: Database["public"]['Enums']["account_status"],"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -819,6 +1155,96 @@ isOneToOne: false
     },{
       foreignKeyName: "push_subscriptions_profile_id_fkey"
       columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"reminder_logs": {
+                  Row: {
+                    "id": string,"occurrence": number,"recipients": (string)[],"reminder_id": string,"scheduled_for": string,"sent_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"occurrence": number,"recipients"?: (string)[],"reminder_id": string,"scheduled_for": string,"sent_at"?: string
+                  }
+                  Update: {
+                    "id"?: string,"occurrence"?: number,"recipients"?: (string)[],"reminder_id"?: string,"scheduled_for"?: string,"sent_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reminder_logs_reminder_id_fkey"
+      columns: ["reminder_id"]
+isOneToOne: false
+      referencedRelation: "reminders"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"reminder_recipients": {
+                  Row: {
+                    "profile_id": string,"reminder_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "profile_id": string,"reminder_id": string
+                  }
+                  Update: {
+                    "profile_id"?: string,"reminder_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reminder_recipients_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "reminder_recipients_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reminder_recipients_reminder_id_fkey"
+      columns: ["reminder_id"]
+isOneToOne: false
+      referencedRelation: "reminders"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"reminders": {
+                  Row: {
+                    "category": Database["public"]['Enums']["reminder_category"],"completed_at": string | null,"completed_by": string | null,"created_at": string,"created_by": string,"custom_interval_days": number | null,"frequency": Database["public"]['Enums']["reminder_frequency"],"id": string,"last_sent_at": string | null,"link": string | null,"next_occurrence": number,"next_run_at": string | null,"notes": string | null,"notify_management": boolean,"remind_time": string,"start_date": string,"status": Database["public"]['Enums']["reminder_status"],"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category"?: Database["public"]['Enums']["reminder_category"],"completed_at"?: string | null,"completed_by"?: string | null,"created_at"?: string,"created_by": string,"custom_interval_days"?: number | null,"frequency"?: Database["public"]['Enums']["reminder_frequency"],"id"?: string,"last_sent_at"?: string | null,"link"?: string | null,"next_occurrence"?: number,"next_run_at"?: string | null,"notes"?: string | null,"notify_management"?: boolean,"remind_time"?: string,"start_date": string,"status"?: Database["public"]['Enums']["reminder_status"],"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "category"?: Database["public"]['Enums']["reminder_category"],"completed_at"?: string | null,"completed_by"?: string | null,"created_at"?: string,"created_by"?: string,"custom_interval_days"?: number | null,"frequency"?: Database["public"]['Enums']["reminder_frequency"],"id"?: string,"last_sent_at"?: string | null,"link"?: string | null,"next_occurrence"?: number,"next_run_at"?: string | null,"notes"?: string | null,"notify_management"?: boolean,"remind_time"?: string,"start_date"?: string,"status"?: Database["public"]['Enums']["reminder_status"],"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reminders_completed_by_fkey"
+      columns: ["completed_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "reminders_completed_by_fkey"
+      columns: ["completed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reminders_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "reminders_created_by_fkey"
+      columns: ["created_by"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -864,6 +1290,44 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"salary_calculations": {
+                  Row: {
+                    "calculated_by": string | null,"created_at": string,"daily_salary": number,"employee_id": string,"id": string,"leave_days": number,"monthly_salary": number,"net_salary": number,"permission_ids": (string)[],"salary_month": string,"total_deduction": number,"updated_at": string,"working_days_per_month": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "calculated_by"?: string | null,"created_at"?: string,"daily_salary": number,"employee_id": string,"id"?: string,"leave_days": number,"monthly_salary": number,"net_salary": number,"permission_ids"?: (string)[],"salary_month": string,"total_deduction": number,"updated_at"?: string,"working_days_per_month": number
+                  }
+                  Update: {
+                    "calculated_by"?: string | null,"created_at"?: string,"daily_salary"?: number,"employee_id"?: string,"id"?: string,"leave_days"?: number,"monthly_salary"?: number,"net_salary"?: number,"permission_ids"?: (string)[],"salary_month"?: string,"total_deduction"?: number,"updated_at"?: string,"working_days_per_month"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "salary_calculations_calculated_by_fkey"
+      columns: ["calculated_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "salary_calculations_calculated_by_fkey"
+      columns: ["calculated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "salary_calculations_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "salary_calculations_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"task_activity_logs": {
                   Row: {
                     "action": string,"actor_id": string | null,"created_at": string,"details": NonNullable<Json>,"from_status": Database["public"]['Enums']["task_status"] | null,"id": string,"task_id": string,"to_status": Database["public"]['Enums']["task_status"] | null
@@ -892,6 +1356,12 @@ isOneToOne: false
       foreignKeyName: "task_activity_logs_task_id_fkey"
       columns: ["task_id"]
 isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_activity_logs_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
       referencedRelation: "tasks"
       referencedColumns: ["id"]
     }
@@ -912,6 +1382,12 @@ isOneToOne: false
       foreignKeyName: "task_attachments_task_id_fkey"
       columns: ["task_id"]
 isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_attachments_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
       referencedRelation: "tasks"
       referencedColumns: ["id"]
     },{
@@ -925,6 +1401,44 @@ isOneToOne: false
       columns: ["uploaded_by"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"task_completion_history": {
+                  Row: {
+                    "assigned_at": string,"completed_at": string,"created_at": string,"deadline_at": string | null,"employee_id": string | null,"id": string,"minutes_late": number,"reopened_at": string | null,"result": string,"task_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assigned_at": string,"completed_at": string,"created_at"?: string,"deadline_at"?: string | null,"employee_id"?: string | null,"id"?: string,"minutes_late"?: number,"reopened_at"?: string | null,"result": string,"task_id": string
+                  }
+                  Update: {
+                    "assigned_at"?: string,"completed_at"?: string,"created_at"?: string,"deadline_at"?: string | null,"employee_id"?: string | null,"id"?: string,"minutes_late"?: number,"reopened_at"?: string | null,"result"?: string,"task_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "task_completion_history_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "task_completion_history_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_completion_history_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_completion_history_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "tasks"
       referencedColumns: ["id"]
     }
                   ]
@@ -956,20 +1470,52 @@ isOneToOne: false
       foreignKeyName: "task_messages_task_id_fkey"
       columns: ["task_id"]
 isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_messages_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "tasks"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"task_reminders": {
+                  Row: {
+                    "deadline_at": string,"id": string,"kind": string,"recipients": (string)[],"sent_at": string,"slot": number,"task_id": string,"task_status": Database["public"]['Enums']["task_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "deadline_at": string,"id"?: string,"kind": string,"recipients"?: (string)[],"sent_at"?: string,"slot"?: number,"task_id": string,"task_status": Database["public"]['Enums']["task_status"]
+                  }
+                  Update: {
+                    "deadline_at"?: string,"id"?: string,"kind"?: string,"recipients"?: (string)[],"sent_at"?: string,"slot"?: number,"task_id"?: string,"task_status"?: Database["public"]['Enums']["task_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "task_reminders_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "task_performance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "task_reminders_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
       referencedRelation: "tasks"
       referencedColumns: ["id"]
     }
                   ]
                 },"tasks": {
                   Row: {
-                    "assigned_to": string,"completed_at": string | null,"created_at": string,"created_by": string,"customer_contact": string | null,"customer_message": string | null,"customer_message_at": string | null,"customer_name": string | null,"description": string | null,"due_date": string | null,"id": string,"internal_notes": string | null,"priority": Database["public"]['Enums']["task_priority"],"status": Database["public"]['Enums']["task_status"],"submitted_for_review_at": string | null,"title": string,"updated_at": string
+                    "assigned_at": string,"assigned_to": string,"completed_at": string | null,"created_at": string,"created_by": string,"customer_contact": string | null,"customer_message": string | null,"customer_message_at": string | null,"customer_name": string | null,"description": string | null,"due_date": string | null,"due_time": string | null,"id": string,"internal_notes": string | null,"priority": Database["public"]['Enums']["task_priority"],"status": Database["public"]['Enums']["task_status"],"submitted_for_review_at": string | null,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "assigned_to": string,"completed_at"?: string | null,"created_at"?: string,"created_by": string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title": string,"updated_at"?: string
+                    "assigned_at"?: string,"assigned_to": string,"completed_at"?: string | null,"created_at"?: string,"created_by": string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"due_time"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "assigned_to"?: string,"completed_at"?: string | null,"created_at"?: string,"created_by"?: string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title"?: string,"updated_at"?: string
+                    "assigned_at"?: string,"assigned_to"?: string,"completed_at"?: string | null,"created_at"?: string,"created_by"?: string,"customer_contact"?: string | null,"customer_message"?: string | null,"customer_message_at"?: string | null,"customer_name"?: string | null,"description"?: string | null,"due_date"?: string | null,"due_time"?: string | null,"id"?: string,"internal_notes"?: string | null,"priority"?: Database["public"]['Enums']["task_priority"],"status"?: Database["public"]['Enums']["task_status"],"submitted_for_review_at"?: string | null,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1009,11 +1555,57 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"task_performance": {
+                  Row: {
+                    "assigned_at": string,"assigned_to": string,"completed_at": string | null,"completion_deadline_at": string | null,"created_at": string,"created_by": string,"customer_contact": string | null,"customer_message": string | null,"customer_message_at": string | null,"customer_name": string | null,"deadline_at": string | null,"description": string | null,"due_date": string | null,"due_time": string | null,"id": string,"internal_notes": string | null,"minutes_late": number | null,"priority": Database["public"]['Enums']["task_priority"],"result": string | null,"status": Database["public"]['Enums']["task_status"],"title": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "tasks_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "tasks_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "tasks_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "tasks_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Functions: {
-            "announce":
+            "advance_bill":
+{ Args: { "p_bill": string }; Returns: undefined
+                           },
+"announce":
 { Args: { "p_id": string }; Returns: string
+                           },
+"announce_birthdays":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"bill_cycle_due":
+{ Args: { "p_anchor": string,"p_custom": number,"p_freq": Database["public"]['Enums']["bill_frequency"],"p_n": number }; Returns: string
+                           },
+"calculate_salary":
+{ Args: { "p_employee": string,"p_month": string }; Returns: {
+              "daily_salary": number,"employee_id": string,"half_day_salary": number,"has_salary": boolean,"hourly_salary": number,"leave_days": number,"monthly_salary": number,"net_salary": number,"permission_ids": (string)[],"salary_month": string,"total_deduction": number,"working_days_per_month": number,"working_hours_per_day": number
+            }[]
                            },
 "can_access_object":
 { Args: { "p_bucket": string,"p_name": string }; Returns: boolean
@@ -1024,6 +1616,12 @@ isOneToOne: false
 "can_view_announcement":
 { Args: { "p_announcement_id": string }; Returns: boolean
                            },
+"can_view_bill":
+{ Args: { "p_id": string }; Returns: boolean
+                           },
+"can_view_event":
+{ Args: { "p_event_id": string }; Returns: boolean
+                           },
 "can_view_financial":
 { Args: { "p_record_id": string }; Returns: boolean
                            },
@@ -1033,10 +1631,19 @@ isOneToOne: false
 "can_view_partner":
 { Args: { "p_partner_id": string }; Returns: boolean
                            },
+"can_view_reminder":
+{ Args: { "p_id": string }; Returns: boolean
+                           },
 "can_view_task":
 { Args: { "p_task_id": string }; Returns: boolean
                            },
+"check_bill_reminders":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "check_missing_attendance":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"check_task_reminders":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
 "claim_notification_deliveries":
@@ -1069,6 +1676,12 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"complete_reminder":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"completion_result":
+{ Args: { "p_completed": string,"p_deadline": string }; Returns: string
+                           },
 "emit_notification_event":
 { Args: { "p_actor_id": string,"p_body": string,"p_category": string,"p_dedupe_key": string,"p_event_type": string,"p_link": string,"p_recipients"?: (string)[],"p_refs"?: Json,"p_title": string }; Returns: string
                            },
@@ -1086,8 +1699,19 @@ isOneToOne: false
 "is_super_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"leave_days_label":
+{ Args: { "p": number }; Returns: string
+                           },
 "mark_all_notifications_read":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"meeting_conflicts":
+{ Args: { "p_date": string,"p_end": string,"p_exclude"?: string,"p_participants": (string)[],"p_start": string }; Returns: {
+              "end_time": string,"full_name": string,"meeting_id": string,"profile_id": string,"start_time": string,"title": string
+            }[]
+                           },
+"notify_company_event":
+{ Args: { "p_event_id": string,"p_kind": string }; Returns: string
                            },
 "org_format_date":
 { Args: { "p_ts": string }; Returns: string
@@ -1097,6 +1721,12 @@ isOneToOne: false
                            },
 "org_today":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"permission_leave_days":
+{ Args: { "p_minutes": number }; Returns: number
+                           },
+"process_due_reminders":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "profile_name":
 { Args: { "p_id": string }; Returns: string
@@ -1125,14 +1755,36 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"record_bill_payment":
+{ Args: { "p_amount": number,"p_bill": string,"p_method": Database["public"]['Enums']["payment_method"],"p_paid_on": string,"p_reference": string,"p_remarks": string }; Returns: string
+                           },
+"reminder_occurrence_at":
+{ Args: { "p_custom": number,"p_freq": Database["public"]['Enums']["reminder_frequency"],"p_n": number,"p_start": string,"p_time": string }; Returns: string
+                           },
+"safe_date":
+{ Args: { "p_day": number,"p_month": number,"p_year": number }; Returns: string
+                           },
 "scheduled_jobs_status":
 { Args: Record<PropertyKey, never>; Returns: {
               "active": boolean,"jobname": string,"last_run_at": string,"last_status": string,"schedule": string
             }[]
                            },
+"staff_birthdays":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "avatar_path": string,"birth_day": number,"birth_month": number,"days_remaining": number,"full_name": string,"next_birthday": string,"profile_id": string
+            }[]
+                           },
 "staff_directory":
 { Args: Record<PropertyKey, never>; Returns: {
               "designation": string,"full_name": string,"id": string,"role": Database["public"]['Enums']["app_role"],"status": Database["public"]['Enums']["account_status"]
+            }[]
+                           },
+"task_deadline":
+{ Args: { "p_due_date": string,"p_due_time": string }; Returns: string
+                           },
+"task_performance_counts":
+{ Args: { "p_from"?: string,"p_to"?: string }; Returns: {
+              "assigned_to": string,"result": string,"total": number
             }[]
                            },
 "task_status_counts":
@@ -1148,10 +1800,13 @@ isOneToOne: false
                            },
 "unread_announcement_count":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"verify_bill_payment":
+{ Args: { "p_approve": boolean,"p_payment": string,"p_remarks": string }; Returns: undefined
                            }
           }
           Enums: {
-            "account_status": "active"|"inactive","announcement_audience": "all"|"selected","announcement_status": "draft"|"published"|"archived","app_role": "super_admin"|"employee","attendance_event_type": "check_in"|"lunch_out"|"lunch_in"|"check_out","attendance_status": "in_progress"|"complete"|"pending_verification"|"verified"|"exception","b2b_business_status": "new_lead"|"contacted"|"discussion"|"mou_pending"|"mou_in_review"|"active"|"on_hold"|"closed","delivery_status": "pending"|"processing"|"sent"|"delivered"|"read"|"failed","finance_status": "pending"|"submitted"|"approved"|"rejected","meeting_status": "scheduled"|"in_progress"|"completed"|"cancelled","mou_status": "not_started"|"draft"|"sent"|"under_review"|"signed"|"expired"|"not_required","notification_channel": "whatsapp"|"website"|"push"|"sms"|"email","payment_method": "cash"|"upi"|"bank_transfer"|"card"|"cheque"|"other","task_priority": "low"|"medium"|"high"|"urgent","task_status": "pending"|"in_progress"|"bidding"|"completed"|"blocked"
+            "account_status": "active"|"inactive","announcement_audience": "all"|"selected","announcement_status": "draft"|"published"|"archived","app_role": "super_admin"|"employee","attendance_event_type": "check_in"|"lunch_out"|"lunch_in"|"check_out","attendance_status": "in_progress"|"complete"|"pending_verification"|"verified"|"exception","b2b_business_status": "new_lead"|"contacted"|"discussion"|"mou_pending"|"mou_in_review"|"active"|"on_hold"|"closed","bill_category": "airtel_mobile"|"airtel_internet"|"wifi"|"broadband"|"software_subscription"|"domain_renewal"|"hosting"|"office_expense"|"other","bill_cycle_status": "unpaid"|"pending_verification"|"paid","bill_frequency": "once"|"monthly"|"quarterly"|"half_yearly"|"yearly"|"custom","bill_payment_status": "paid"|"pending_verification"|"rejected","delivery_status": "pending"|"processing"|"sent"|"delivered"|"read"|"failed","event_category": "birthday"|"company_program"|"company_event"|"interview"|"guest_visit"|"business_meeting"|"special_occasion"|"other","event_status": "scheduled"|"completed"|"cancelled","finance_status": "pending"|"submitted"|"approved"|"rejected","meeting_status": "scheduled"|"in_progress"|"completed"|"cancelled","mou_status": "not_started"|"draft"|"sent"|"under_review"|"signed"|"expired"|"not_required","notification_channel": "whatsapp"|"website"|"push"|"sms"|"email","payment_method": "cash"|"upi"|"bank_transfer"|"card"|"cheque"|"other","permission_status": "pending"|"approved"|"rejected"|"cancelled","reminder_category": "bill_payment"|"meeting"|"employee_event"|"customer_follow_up"|"b2b_follow_up"|"company_activity"|"other","reminder_frequency": "once"|"daily"|"weekly"|"monthly"|"custom","reminder_status": "active"|"completed"|"disabled","task_priority": "low"|"medium"|"high"|"urgent","task_status": "pending"|"in_progress"|"bidding"|"completed"|"blocked"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1267,7 +1922,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "account_status": ["active", "inactive"],"announcement_audience": ["all", "selected"],"announcement_status": ["draft", "published", "archived"],"app_role": ["super_admin", "employee"],"attendance_event_type": ["check_in", "lunch_out", "lunch_in", "check_out"],"attendance_status": ["in_progress", "complete", "pending_verification", "verified", "exception"],"b2b_business_status": ["new_lead", "contacted", "discussion", "mou_pending", "mou_in_review", "active", "on_hold", "closed"],"delivery_status": ["pending", "processing", "sent", "delivered", "read", "failed"],"finance_status": ["pending", "submitted", "approved", "rejected"],"meeting_status": ["scheduled", "in_progress", "completed", "cancelled"],"mou_status": ["not_started", "draft", "sent", "under_review", "signed", "expired", "not_required"],"notification_channel": ["whatsapp", "website", "push", "sms", "email"],"payment_method": ["cash", "upi", "bank_transfer", "card", "cheque", "other"],"task_priority": ["low", "medium", "high", "urgent"],"task_status": ["pending", "in_progress", "bidding", "completed", "blocked"]
+            "account_status": ["active", "inactive"],"announcement_audience": ["all", "selected"],"announcement_status": ["draft", "published", "archived"],"app_role": ["super_admin", "employee"],"attendance_event_type": ["check_in", "lunch_out", "lunch_in", "check_out"],"attendance_status": ["in_progress", "complete", "pending_verification", "verified", "exception"],"b2b_business_status": ["new_lead", "contacted", "discussion", "mou_pending", "mou_in_review", "active", "on_hold", "closed"],"bill_category": ["airtel_mobile", "airtel_internet", "wifi", "broadband", "software_subscription", "domain_renewal", "hosting", "office_expense", "other"],"bill_cycle_status": ["unpaid", "pending_verification", "paid"],"bill_frequency": ["once", "monthly", "quarterly", "half_yearly", "yearly", "custom"],"bill_payment_status": ["paid", "pending_verification", "rejected"],"delivery_status": ["pending", "processing", "sent", "delivered", "read", "failed"],"event_category": ["birthday", "company_program", "company_event", "interview", "guest_visit", "business_meeting", "special_occasion", "other"],"event_status": ["scheduled", "completed", "cancelled"],"finance_status": ["pending", "submitted", "approved", "rejected"],"meeting_status": ["scheduled", "in_progress", "completed", "cancelled"],"mou_status": ["not_started", "draft", "sent", "under_review", "signed", "expired", "not_required"],"notification_channel": ["whatsapp", "website", "push", "sms", "email"],"payment_method": ["cash", "upi", "bank_transfer", "card", "cheque", "other"],"permission_status": ["pending", "approved", "rejected", "cancelled"],"reminder_category": ["bill_payment", "meeting", "employee_event", "customer_follow_up", "b2b_follow_up", "company_activity", "other"],"reminder_frequency": ["once", "daily", "weekly", "monthly", "custom"],"reminder_status": ["active", "completed", "disabled"],"task_priority": ["low", "medium", "high", "urgent"],"task_status": ["pending", "in_progress", "bidding", "completed", "blocked"]
           }
         }
 } as const

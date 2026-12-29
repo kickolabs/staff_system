@@ -57,6 +57,20 @@ export function OrgSettingsForm({ settings, timezones }: { settings: Tables<"org
           <Input id="attendance_reminder_time" name="attendance_reminder_time" type="time" defaultValue={t(settings.attendance_reminder_time)} />
         </Field>
       </div>
+      <fieldset className="rounded-xl border p-4">
+        <legend className="px-1 text-xs font-medium text-heading">Task deadlines &amp; reminders</legend>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Field label="Default deadline time" htmlFor="default_task_due_time" error={fe.default_task_due_time} hint="Used when a task has a due date but no time">
+            <Input id="default_task_due_time" name="default_task_due_time" type="time" defaultValue={t(settings.default_task_due_time)} />
+          </Field>
+          <Field label="Overdue reminder every (hours)" htmlFor="task_reminder_interval_hours" error={fe.task_reminder_interval_hours} hint="24 = daily until completed">
+            <Input id="task_reminder_interval_hours" name="task_reminder_interval_hours" type="number" min={1} max={168} defaultValue={settings.task_reminder_interval_hours} />
+          </Field>
+          <Field label="Due-soon reminder (hours before)" htmlFor="task_due_soon_hours" error={fe.task_due_soon_hours} hint="0 = off">
+            <Input id="task_due_soon_hours" name="task_due_soon_hours" type="number" min={0} max={168} defaultValue={settings.task_due_soon_hours} />
+          </Field>
+        </div>
+      </fieldset>
       <fieldset>
         <legend className="mb-2 text-xs font-medium text-heading">Working days</legend>
         <div className="flex flex-wrap gap-2">

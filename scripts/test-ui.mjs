@@ -106,13 +106,13 @@ try {
     const page = await ctx.newPage();
     await page.goto(`${baseUrl}/login`);
     await page.getByLabel("Work email").fill(people.ajay.email);
-    await page.getByLabel("Password").fill("definitely-wrong-password");
+    await page.getByLabel("Password", { exact: true }).fill("definitely-wrong-password");
     await page.getByRole("button", { name: "Sign in" }).click();
     const alert = page.locator("p[role=alert]"); // (Next.js also renders a hidden route-announcer alert)
     await alert.waitFor();
     check("Wrong password shows a clear error", (await alert.textContent())?.includes("Incorrect email or password"));
     check("Email is kept after a failed sign-in", (await page.getByLabel("Work email").inputValue()) === people.ajay.email);
-    await page.getByLabel("Password").fill("short");
+    await page.getByLabel("Password", { exact: true }).fill("short");
     await page.getByRole("button", { name: "Sign in" }).click();
     await page.getByText("at least 8 characters").waitFor({ timeout: 10000 }).catch(() => {});
     check("Too-short password is validated", (await page.getByText("at least 8 characters").count()) > 0);
@@ -213,9 +213,9 @@ try {
     const ctx = await contextFor(ajay, VIEWPORTS.mobile);
     const page = await ctx.newPage();
     await page.goto(`${baseUrl}/settings`, { waitUntil: "networkidle" });
-    check("Employee opening Settings sees 'Access restricted'", page.url().includes("/forbidden") && (await page.getByText("Access restricted").count()) === 1);
+    check("Employee opening Settings sees 'Access restricted'", page.url().includes("/forbidden") && (await page.getByRole("heading", { name: "Access restricted" }).count()) === 1);
     await page.goto(`${baseUrl}/tasks/00000000-0000-4000-8000-000000000000`, { waitUntil: "networkidle" });
-    check("Unknown task shows a friendly 'not found'", (await page.getByText("Task not found").count()) === 1);
+    check("Unknown task shows a friendly 'not found'", (await page.getByRole("heading", { name: "Task not found" }).count()) === 1);
     await ctx.close();
   }
 } catch (e) {

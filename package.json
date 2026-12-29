@@ -22,7 +22,16 @@
     "test:delivery": "node --env-file=.env.local --import tsx scripts/test-delivery.mts",
     "test:all": "pnpm test:rls && pnpm test:smoke && pnpm test:tasks && pnpm test:attendance && pnpm test:finance && pnpm test:phase8 && pnpm test:phase9 && pnpm test:reports && pnpm test:delivery && pnpm test:ui",
     "test:ui": "node --env-file=.env.local scripts/test-ui.mjs",
-    "db:backup": "node --env-file=.env.local scripts/backup-export.mjs"
+    "db:backup": "node --env-file=.env.local scripts/backup-export.mjs",
+    "test:phase-a": "node --env-file=.env.local scripts/test-phase-a.mjs",
+    "test:phase-b": "node --env-file=.env.local scripts/test-phase-b.mjs",
+    "test:phase-c": "node --env-file=.env.local --import tsx scripts/test-phase-c.mts",
+    "test:phase-d": "node --env-file=.env.local scripts/test-phase-d.mjs",
+    "test:phase-e": "node --env-file=.env.local scripts/test-phase-e.mjs",
+    "test:phase-f": "node --env-file=.env.local scripts/test-phase-f.mjs",
+    "test:phase-g": "node --env-file=.env.local scripts/test-phase-g.mjs",
+    "test:phase-h": "node --env-file=.env.local scripts/test-phase-h.mjs",
+    "test:enhancements": "pnpm test:phase-a && pnpm test:phase-b && pnpm test:phase-c && pnpm test:phase-d && pnpm test:phase-e && pnpm test:phase-f && pnpm test:phase-g && pnpm test:phase-h"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

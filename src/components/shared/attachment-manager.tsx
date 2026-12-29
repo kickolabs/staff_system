@@ -16,12 +16,14 @@ const ACCEPT: Record<UploadKind, string> = {
   receipt: ".pdf,.jpg,.jpeg,.png,.webp",
   meeting: ".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.ppt,.pptx,.txt",
   b2b: ".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx",
+  bill: ".pdf,.jpg,.jpeg,.png,.webp",
 };
 const HINT: Record<UploadKind, string> = {
   task: "PDF, images, Word, Excel, text or CSV · up to 10 MB · stored privately",
   receipt: "PDF or image (JPEG, PNG, WebP) · up to 10 MB · stored privately",
   meeting: "PDF, images, Word, PowerPoint or text · up to 10 MB · stored privately",
   b2b: "PDF, images or Word (e.g. MOU documents) · up to 10 MB · stored privately",
+  bill: "Invoice as PDF or image · up to 10 MB · stored privately",
 };
 
 /** List, upload and securely download files attached to a record. */

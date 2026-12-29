@@ -10,6 +10,10 @@ import {
   Megaphone,
   Settings,
   Activity,
+  Banknote,
+  PartyPopper,
+  CalendarRange,
+  BellRing,
   type LucideIcon,
 } from "lucide-react";
 
@@ -27,11 +31,15 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/tasks", label: "Tasks", icon: ListChecks },
   { href: "/attendance", label: "Attendance", icon: Clock },
   { href: "/finance", label: "Financial Records", icon: Wallet },
+  { href: "/calendar", label: "Calendar", icon: CalendarRange },
   { href: "/meetings", label: "Meetings", icon: CalendarDays },
+  { href: "/events", label: "Events", icon: PartyPopper },
+  { href: "/reminders", label: "Reminders", icon: BellRing },
   { href: "/b2b", label: "B2B Partners", icon: Handshake },
   { href: "/reports", label: "Reports", icon: FileBarChart },
   { href: "/activity", label: "Activity Monitor", icon: Activity, superAdminOnly: true },
   { href: "/staff", label: "Staff Management", icon: Users, superAdminOnly: true },
+  { href: "/salary", label: "Salary Management", icon: Banknote, superAdminOnly: true },
   { href: "/news", label: "Staff News", icon: Megaphone },
   { href: "/settings", label: "Settings", icon: Settings, superAdminOnly: true },
 ];

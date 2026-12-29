@@ -11,6 +11,7 @@ import { AttachmentManager } from "@/components/shared/attachment-manager";
 import { Button } from "@/components/ui/button";
 import { formatClock, formatDateTime, formatDay } from "@/lib/format";
 import { getMeetingAttachmentUrl } from "../actions";
+import { MEETING_PLATFORM_LABEL, type MeetingPlatform } from "@/lib/validation/meeting";
 
 export const metadata = { title: "Meeting" };
 
@@ -40,6 +41,12 @@ export default async function MeetingPage({ params }: { params: Promise<{ id: st
               <CalendarDays className="size-4" /> {formatDay(m.meeting_date)} · {formatClock(m.start_time)} – {formatClock(m.end_time)}
               <MeetingStatusBadge status={m.status} />
             </p>
+            <p className="mt-1 text-xs text-muted-foreground">Platform: {MEETING_PLATFORM_LABEL[m.platform as MeetingPlatform] ?? m.platform}</p>
+            {m.meeting_link && m.status !== "cancelled" && m.status !== "completed" && (
+              <Button size="sm" className="bg-brand-gradient mt-3 text-white hover:opacity-95" render={<a href={m.meeting_link} target="_blank" rel="noopener noreferrer" />} nativeButton={false}>
+                <Video /> Join Meeting
+              </Button>
+            )}
           </div>
           {canManage && (
             <div className="flex flex-wrap gap-2">

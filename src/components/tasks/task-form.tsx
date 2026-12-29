@@ -28,9 +28,11 @@ type Props = {
   currentUserId: string;
   currentUserName: string;
   defaultAssignee?: string;
+  /** Shown as the deadline when no due time is entered, e.g. "06:30 PM". */
+  defaultDueTimeLabel?: string;
 };
 
-export function TaskForm({ mode, task, staff, isSuperAdmin, currentUserId, currentUserName, defaultAssignee }: Props) {
+export function TaskForm({ mode, task, staff, isSuperAdmin, currentUserId, currentUserName, defaultAssignee, defaultDueTimeLabel = "06:30 PM" }: Props) {
   const router = useRouter();
   const [files, setFiles] = useState<File[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -137,6 +139,9 @@ export function TaskForm({ mode, task, staff, isSuperAdmin, currentUserId, curre
           </Field>
           <Field label="Due Date" htmlFor="due_date" error={fe.due_date}>
             <Input id="due_date" name="due_date" type="date" defaultValue={task?.due_date ?? ""} />
+          </Field>
+          <Field label="Due Time" htmlFor="due_time" error={fe.due_time} hint={`Empty = ${defaultDueTimeLabel} (end of day)`}>
+            <Input id="due_time" name="due_time" type="time" defaultValue={task?.due_time?.slice(0, 5) ?? ""} />
           </Field>
         </div>
       </section>

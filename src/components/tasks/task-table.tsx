@@ -4,21 +4,23 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { TaskStatusBadge } from "@/components/shared/status-badge";
 import { CustomerMessageDialog } from "./customer-message-dialog";
 import { PriorityBadge } from "./priority-badge";
-import { formatDate, formatDay, todayIn } from "@/lib/format";
-import type { listTasks } from "@/lib/data/tasks";
-
-type Row = Awaited<ReturnType<typeof listTasks>>["tasks"][number];
+import { PerformanceBadge } from "@/components/shared/performance-badge";
+import { formatClock, formatDate, formatDay } from "@/lib/format";
+import type { TaskListRow as Row } from "@/lib/data/tasks";
 
 export function TaskTable({
   tasks,
   names,
   timezone,
   showAssignee,
+  defaultDueTime = "18:30:00",
 }: {
   tasks: Row[];
   names: Map<string, string>;
   timezone: string;
   showAssignee: boolean;
+  /** Deadline time for tasks without a due time (Settings). */
+  defaultDueTime?: string;
 }) {
   if (tasks.length === 0) {
     return (
@@ -30,7 +32,6 @@ export function TaskTable({
     );
   }
 
-  const today = todayIn(timezone);
   return (
     <div className="overflow-hidden rounded-2xl border bg-card shadow-soft">
       <Table>
@@ -43,13 +44,15 @@ export function TaskTable({
             <TableHead>Status</TableHead>
             <TableHead>Created</TableHead>
             <TableHead>Due</TableHead>
+            <TableHead>Result</TableHead>
             <TableHead>Customer Message</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {tasks.map((t) => {
             const assignee = names.get(t.assigned_to) ?? "—";
-            const overdue = t.due_date && t.status !== "completed" && t.due_date < today;
+            // Result is computed in the database from timestamps (view task_performance).
+            const overdue = t.result === "overdue";
             return (
               <TableRow key={t.id}>
                 <TableCell className="max-w-80 whitespace-normal">
@@ -66,8 +69,18 @@ export function TaskTable({
                   <TaskStatusBadge status={t.status} />
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground tabular-nums">{formatDate(t.created_at, timezone)}</TableCell>
-                <TableCell className={overdue ? "text-xs font-medium text-destructive tabular-nums" : "text-xs text-muted-foreground tabular-nums"}>
-                  {t.due_date ? formatDay(t.due_date) : "—"}
+                <TableCell className={overdue ? "text-xs font-medium text-orange-600 tabular-nums" : "text-xs text-muted-foreground tabular-nums"}>
+                  {t.due_date ? (
+                    <>
+                      {formatDay(t.due_date)}
+                      <span className="block text-[11px]">{formatClock(t.due_time ?? defaultDueTime)}</span>
+                    </>
+                  ) : (
+                    "—"
+                  )}
+                </TableCell>
+                <TableCell>
+                  <PerformanceBadge result={t.result} minutesLate={t.minutes_late} />
                 </TableCell>
                 <TableCell>
                   <CustomerMessageDialog

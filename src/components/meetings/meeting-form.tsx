@@ -5,18 +5,23 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Loader2, Paperclip, Save, X } from "lucide-react";
+import { AlertTriangle, ExternalLink, Loader2, Paperclip, Save, Video, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field, NativeSelect } from "@/components/shared/form-fields";
-import { MEETING_STATUSES, MEETING_STATUS_LABEL } from "@/lib/validation/meeting";
+import { MEETING_PLATFORMS, MEETING_PLATFORM_LABEL, MEETING_STATUSES, MEETING_STATUS_LABEL, type MeetingPlatform } from "@/lib/validation/meeting";
 import { uploadFile, validateFile } from "@/lib/upload";
-import { createMeeting, updateMeeting } from "@/app/(app)/meetings/actions";
+import { createMeeting, generateGoogleMeetLink, updateMeeting } from "@/app/(app)/meetings/actions";
 import type { ActionResult } from "@/lib/action-result";
 import type { Tables } from "@/lib/types/database";
 
 type Staff = { id: string; full_name: string; designation: string | null; role: string };
+
+function addHour(t: string) {
+  const [h = 10, m = 0] = t.split(":").map(Number);
+  return `${String(Math.min(h + 1, 23)).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+}
 
 export function MeetingForm({
   mode,
@@ -25,6 +30,8 @@ export function MeetingForm({
   staff,
   currentUserId,
   today,
+  defaultStart,
+  googleReady = false,
 }: {
   mode: "create" | "edit";
   meeting?: Tables<"meetings">;
@@ -32,8 +39,37 @@ export function MeetingForm({
   staff: Staff[];
   currentUserId: string;
   today: string;
+  /** Pre-filled start time when created from a calendar slot (HH:MM). */
+  defaultStart?: string;
+  /** Automatic Google Meet generation configured on the server. */
+  googleReady?: boolean;
 }) {
   const router = useRouter();
+  const [platform, setPlatform] = useState<MeetingPlatform>((meeting?.platform as MeetingPlatform) ?? "in_person");
+  const [link, setLink] = useState(meeting?.meeting_link ?? "");
+  const [googleEventId, setGoogleEventId] = useState("");
+  const [generating, setGenerating] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const startDefault = meeting?.start_time?.slice(0, 5) ?? defaultStart ?? "10:00";
+  const endDefault = meeting?.end_time?.slice(0, 5) ?? addHour(startDefault);
+
+  async function generate() {
+    const f = new FormData(formRef.current!);
+    setGenerating(true);
+    const res = await generateGoogleMeetLink({
+      title: f.get("title"),
+      meeting_date: f.get("meeting_date"),
+      start_time: f.get("start_time"),
+      end_time: f.get("end_time"),
+      description: f.get("description") || undefined,
+    });
+    setGenerating(false);
+    if (res.ok && res.data) {
+      setLink(res.data.link);
+      setGoogleEventId(res.data.eventId);
+      toast.success(res.message ?? "Link created");
+    } else if (!res.ok) toast.error(res.error);
+  }
   const [files, setFiles] = useState<File[]>([]);
   const [uploading, setUploading] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -68,7 +104,7 @@ export function MeetingForm({
   const others = staff.filter((s) => s.id !== organiser);
 
   return (
-    <form onSubmit={submitWithoutReset(formAction)} className="space-y-6" noValidate>
+    <form ref={formRef} onSubmit={submitWithoutReset(formAction)} className="space-y-6" noValidate>
       <section className="rounded-2xl border bg-card p-5 shadow-soft sm:p-6">
         <h2 className="mb-4 text-sm font-semibold">Meeting</h2>
         <div className="grid gap-4 sm:grid-cols-3">
@@ -82,10 +118,10 @@ export function MeetingForm({
             <Input id="meeting_date" name="meeting_date" type="date" defaultValue={meeting?.meeting_date ?? today} required />
           </Field>
           <Field label="Start Time" htmlFor="start_time" required error={fe.start_time}>
-            <Input id="start_time" name="start_time" type="time" defaultValue={meeting?.start_time?.slice(0, 5) ?? "10:00"} required />
+            <Input id="start_time" name="start_time" type="time" defaultValue={startDefault} required />
           </Field>
           <Field label="End Time" htmlFor="end_time" required error={fe.end_time}>
-            <Input id="end_time" name="end_time" type="time" defaultValue={meeting?.end_time?.slice(0, 5) ?? "11:00"} required aria-invalid={!!fe.end_time} />
+            <Input id="end_time" name="end_time" type="time" defaultValue={endDefault} required aria-invalid={!!fe.end_time} />
           </Field>
           <Field label="Meeting Location" htmlFor="location" error={fe.location} className="sm:col-span-2">
             <Input id="location" name="location" maxLength={300} defaultValue={meeting?.location ?? ""} placeholder="e.g. Head office, conference room" />
@@ -97,11 +133,69 @@ export function MeetingForm({
               ))}
             </NativeSelect>
           </Field>
-          <Field label="Meeting Link" htmlFor="meeting_link" error={fe.meeting_link} hint="Google Meet, Zoom or Teams link (https://…)" className="sm:col-span-3">
-            <Input id="meeting_link" name="meeting_link" type="url" maxLength={500} defaultValue={meeting?.meeting_link ?? ""} placeholder="https://" aria-invalid={!!fe.meeting_link} />
+          <Field label="Meeting Platform" htmlFor="platform" error={fe.platform}>
+            <NativeSelect id="platform" name="platform" value={platform} onChange={(e) => setPlatform(e.target.value as MeetingPlatform)}>
+              {MEETING_PLATFORMS.map((p) => (
+                <option key={p} value={p}>{MEETING_PLATFORM_LABEL[p]}</option>
+              ))}
+            </NativeSelect>
           </Field>
+          {platform !== "in_person" && platform !== "phone" && (
+            <Field
+              label={platform === "google_meet" ? "Google Meet Link" : "Meeting Link"}
+              htmlFor="meeting_link"
+              error={fe.meeting_link}
+              className="sm:col-span-2"
+              hint={
+                platform === "google_meet"
+                  ? googleReady
+                    ? "Generate a link automatically, or paste one."
+                    : "Create a meeting at meet.google.com/new, then paste its link here."
+                  : "https://…"
+              }
+            >
+              <div className="flex gap-2">
+                <Input
+                  id="meeting_link"
+                  name="meeting_link"
+                  type="url"
+                  maxLength={500}
+                  value={link}
+                  onChange={(e) => setLink(e.target.value)}
+                  placeholder={platform === "google_meet" ? "https://meet.google.com/abc-defg-hij" : "https://"}
+                  aria-invalid={!!fe.meeting_link}
+                  className="flex-1"
+                />
+                {platform === "google_meet" &&
+                  (googleReady ? (
+                    <Button type="button" variant="outline" disabled={generating} onClick={generate}>
+                      {generating ? <Loader2 className="animate-spin" /> : <Video />} Generate
+                    </Button>
+                  ) : (
+                    <Button type="button" variant="outline" render={<a href="https://meet.google.com/new" target="_blank" rel="noopener noreferrer" />} nativeButton={false}>
+                      <ExternalLink /> Open Meet
+                    </Button>
+                  ))}
+              </div>
+            </Field>
+          )}
+          {(platform === "in_person" || platform === "phone") && <input type="hidden" name="meeting_link" value="" />}
+          <input type="hidden" name="google_event_id" value={googleEventId} />
         </div>
       </section>
+
+      {fe.overlap && (
+        <div role="alert" className="space-y-2 rounded-2xl border border-status-pending/30 bg-status-pending/10 p-4 text-sm">
+          <p className="flex items-center gap-2 font-medium text-status-pending">
+            <AlertTriangle className="size-4" /> Scheduling conflict
+          </p>
+          <p className="text-heading">{fe.overlap}</p>
+          <label className="flex items-center gap-2">
+            <input type="checkbox" name="confirm_overlap" className="size-4 accent-[var(--primary)]" />
+            Schedule anyway
+          </label>
+        </div>
+      )}
 
       <section className="rounded-2xl border bg-card p-5 shadow-soft sm:p-6">
         <h2 className="text-sm font-semibold">Participants</h2>
@@ -165,7 +259,7 @@ export function MeetingForm({
         )}
       </section>
 
-      {state && !state.ok && (
+      {state && !state.ok && !fe.overlap && (
         <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 px-3 py-2 text-sm text-destructive">{state.error}</p>
       )}
       <div className="flex justify-end gap-2">

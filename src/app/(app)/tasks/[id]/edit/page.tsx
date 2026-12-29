@@ -5,6 +5,8 @@ import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getStaffDirectory } from "@/lib/data/tasks";
 import { TaskForm } from "@/components/tasks/task-form";
+import { getDefaultDueTime } from "@/lib/data/tasks";
+import { formatClock } from "@/lib/format";
 
 export const metadata = { title: "Edit task" };
 
@@ -36,6 +38,7 @@ export default async function EditTaskPage({ params }: { params: Promise<{ id: s
         isSuperAdmin={isSuperAdmin}
         currentUserId={profile.id}
         currentUserName={profile.full_name}
+        defaultDueTimeLabel={formatClock(await getDefaultDueTime())}
       />
     </div>
   );

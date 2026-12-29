@@ -38,7 +38,22 @@ export type Enums<T extends keyof Database["public"]["Enums"]> = Database["publi
   const body = res.stdout.includes("export type Tables<") ? res.stdout : res.stdout + helpers;
   writeFileSync("src/lib/types/database.ts", header + body);
   console.log("✔ src/lib/types/database.ts regenerated");
+} else if (cmd === "query") {
+  // Read-only SQL (audits): node scripts/db.mjs query <file.sql> → JSON on stdout.
+  const file = process.argv[3];
+  if (!file) {
+    console.error("Usage: node scripts/db.mjs query <file.sql>");
+    process.exit(1);
+  }
+  const res = run(["db", "query", `--remote=${dbUrl}`, "--read-only", "--file", file, "--output-format", "json"], true);
+  if (res.stdout) process.stdout.write(res.stdout);
+  process.exit(res.status ?? 1);
+} else if (cmd === "advisors") {
+  // Supabase security advisor (database lints) → JSON on stdout.
+  const res = run(["db", "advisors", `--remote=${dbUrl}`, "--type", "security", "--output-format", "json"], true);
+  if (res.stdout) process.stdout.write(res.stdout);
+  process.exit(res.status ?? 1);
 } else {
-  console.error("Usage: node scripts/db.mjs <push|types>");
+  console.error("Usage: node scripts/db.mjs <push|types|query|advisors>");
   process.exit(1);
 }

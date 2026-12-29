@@ -3,6 +3,8 @@ import { ArrowLeft } from "lucide-react";
 import { requireSession } from "@/lib/auth";
 import { getStaffDirectory } from "@/lib/data/tasks";
 import { TaskForm } from "@/components/tasks/task-form";
+import { getDefaultDueTime } from "@/lib/data/tasks";
+import { formatClock } from "@/lib/format";
 
 export const metadata = { title: "New task" };
 
@@ -28,6 +30,7 @@ export default async function NewTaskPage({ searchParams }: { searchParams: Prom
         isSuperAdmin={isSuperAdmin}
         currentUserId={profile.id}
         currentUserName={profile.full_name}
+        defaultDueTimeLabel={formatClock(await getDefaultDueTime())}
         defaultAssignee={assign && staff.some((s) => s.id === assign) ? assign : undefined}
       />
     </div>

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { TASK_STATUSES } from "@/lib/constants";
+import { isPerformanceResult, type PerformanceResult } from "@/lib/performance";
 
 export const TASK_PRIORITIES = ["low", "medium", "high", "urgent"] as const;
 export type TaskPriority = (typeof TASK_PRIORITIES)[number];
@@ -33,9 +34,17 @@ export const taskFormSchema = z.object({
   priority: z.enum(TASK_PRIORITIES, "Select a priority"),
   status: z.enum(TASK_STATUSES, "Select a status"),
   due_date: optionalDate,
+  due_time: z
+    .string()
+    .trim()
+    .transform((v) => (v === "" ? null : v))
+    .nullable()
+    .optional()
+    .transform((v) => v ?? null)
+    .refine((v) => v === null || /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/.test(v), "Enter a valid time"),
   customer_message: optionalText(20000, "Customer message"),
   internal_notes: optionalText(20000, "Internal notes"),
-});
+}).refine((v) => !v.due_time || Boolean(v.due_date), { message: "Choose a due date for the due time", path: ["due_time"] });
 
 export type TaskFormValues = z.infer<typeof taskFormSchema>;
 
@@ -54,6 +63,8 @@ export type TaskFilters = {
   from: string | null;
   to: string | null;
   q: string | null;
+  /** Performance result (view task_performance): timely | late | pending | overdue | blocked. */
+  perf: PerformanceResult | null;
   page: number;
 };
 
@@ -80,6 +91,7 @@ export function parseTaskFilters(sp: Record<string, string | string[] | undefine
     from: from && isoDate.test(from) ? from : null,
     to: to && isoDate.test(to) ? to : null,
     q: one("q"),
+    perf: isPerformanceResult(one("perf")) ? (one("perf") as PerformanceResult) : null,
     page: Number.isFinite(page) && page > 0 ? Math.min(page, 10000) : 1,
   };
 }

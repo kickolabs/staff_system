@@ -29,6 +29,7 @@ function readTaskForm(formData: FormData) {
     priority: get("priority"),
     status: get("status"),
     due_date: get("due_date"),
+    due_time: get("due_time"),
     customer_message: get("customer_message"),
     internal_notes: get("internal_notes"),
   };

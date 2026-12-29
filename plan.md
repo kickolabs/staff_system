@@ -1862,3 +1862,818 @@ The final objective is a complete, secure, database-connected, production-ready 
 **PORTAL: staff.maverickghouse.com**
 
 **BUILD THE COMPLETE SYSTEM.**
+
+
+
+
+# MG-OCC – ADDITIONAL FEATURE DEVELOPMENT REQUIREMENTS
+## Existing Project Enhancement – Maverick Ghouse Operations Control Centre
+
+Act as a Senior Full-Stack Developer, Software Architect and Database Engineer.
+
+Your responsibility is to enhance the existing MG-OCC application by implementing the additional features described below.
+
+IMPORTANT: The existing MG-OCC application is already developed. The main dashboard, UI design, navigation, components and existing modules are already implemented.
+
+These requirements are ADDITIONAL FEATURES ONLY.
+
+# CRITICAL RULE – PRESERVE EXISTING PROJECT
+
+Before implementing anything:
+
+1. Inspect the existing project structure.
+2. Understand the existing database schema.
+3. Review the current attendance, task, employee and authentication modules.
+4. Identify reusable existing components.
+5. Understand the existing UI design system.
+
+DO NOT:
+
+- Redesign the existing dashboard.
+- Change the existing colour scheme.
+- Modify the existing sidebar design.
+- Replace existing components.
+- Change existing navigation unnecessarily.
+- Remove existing functionality.
+- Rebuild existing modules.
+- Break existing database relationships.
+- Introduce duplicate components unnecessarily.
+
+Maintain the exact existing MG-OCC design, layout, typography, spacing, colours and component structure.
+
+Only add the necessary functionality and integrate it into the existing application.
+
+---
+
+# 1. PERMISSION MANAGEMENT & SALARY CALCULATION
+
+Enhance the existing Attendance Management module with an employee permission tracking system.
+
+## 1.1 Permission Request
+
+Employees must have an additional option in their attendance dashboard:
+
+**"I Need Permission"**
+
+When an employee selects this option, allow them to enter:
+
+- Permission Date
+- Permission Start Time
+- Permission End Time
+- Total Permission Hours (automatically calculated)
+- Reason for Permission
+- Optional Remarks
+
+The permission duration must be calculated automatically.
+
+## 1.2 Permission Calculation Rules
+
+Implement the following strict rules:
+
+| Permission Duration | Salary / Leave Treatment |
+|---|---|
+| Up to 6 hours | No leave deduction |
+| More than 6 hours | Half-day leave |
+| 12 hours or more | Full-day leave |
+
+IMPORTANT:
+
+- Exactly 6 hours must not result in leave deduction.
+- Even 6 hours and 1 minute must count as half-day leave.
+- 12 hours must count as one full-day leave.
+- More than 12 hours must not be incorrectly counted as less than one full-day leave.
+
+For durations exceeding 12 hours, calculate additional leave proportionately in 6-hour and 12-hour units, subject to management review.
+
+## 1.3 Management Approval
+
+Super Admin must be able to:
+
+- View all permission requests.
+- View employee name.
+- View permission date.
+- View requested duration.
+- View permission reason.
+- Approve permission.
+- Reject permission.
+- Edit permission records where authorised.
+- View permission history.
+
+Employees must be able to view their own permission requests and approval status.
+
+## 1.4 Employee Salary Management
+
+Add a Salary Management section accessible only to Super Admin.
+
+Initially, the employee list will contain:
+
+1. Ajay
+2. GP
+
+Management must be able to edit each employee's salary information.
+
+Salary fields:
+
+- Employee Name
+- Monthly Salary
+- Joining Date
+- Salary Effective Date
+- Working Days Per Month
+- Daily Salary
+- Half-Day Salary
+- Hourly Salary
+- Total Leave Deductions
+- Net Salary
+
+Automatically calculate:
+
+Daily Salary = Monthly Salary / Configured Working Days
+
+Half-Day Deduction = Daily Salary / 2
+
+Full-Day Deduction = Daily Salary
+
+Calculate salary deductions based on approved permission records and applicable leave rules.
+
+Management must be able to update monthly salaries whenever necessary.
+
+IMPORTANT:
+
+Do not hardcode employee salary amounts.
+
+Only Super Admin can view and modify salary details.
+
+Employees must not be able to view other employees' salary information.
+
+Maintain salary calculation history and audit logs.
+
+---
+
+# 2. EVENT MANAGEMENT SYSTEM
+
+Create a dedicated Event Management feature integrated into the existing MG-OCC application.
+
+## 2.1 Event Categories
+
+Support the following event types:
+
+- Employee Birthday
+- Company Programs
+- Company Events
+- Employee Interviews
+- Guest Visits
+- Business Meetings
+- Special Occasions
+- Other Events
+
+## 2.2 Employee Birthday Management
+
+Use the existing employee profile information.
+
+Add a Date of Birth field if it does not already exist.
+
+Automatically identify upcoming employee birthdays.
+
+Display:
+
+- Employee Name
+- Birthday Date
+- Employee Photo
+- Days Remaining
+
+Display birthday events month-wise.
+
+On an employee's birthday, display an automatic birthday notification on the dashboard.
+
+Example:
+
+"Today is Ajay's Birthday! Wish him a Happy Birthday."
+
+Do not create duplicate employee records for birthday management.
+
+## 2.3 Monthly Event Organisation
+
+Organise events month-wise.
+
+Provide:
+
+- January
+- February
+- March
+- April
+- May
+- June
+- July
+- August
+- September
+- October
+- November
+- December
+
+Management must be able to select a month and view all scheduled events.
+
+## 2.4 Event Creation
+
+Super Admin must be able to create events with:
+
+- Event Title
+- Event Category
+- Event Description
+- Event Date
+- Start Time
+- End Time
+- Location
+- Participants
+- Assigned Employee
+- Event Status
+- Remarks
+
+Allow event editing and cancellation.
+
+Employees must be able to view events relevant to them.
+
+---
+
+# 3. MONTHLY CALENDAR & GOOGLE MEET INTEGRATION
+
+Enhance MG-OCC with an interactive calendar system.
+
+## 3.1 Calendar Interface
+
+Create a calendar with:
+
+- Monthly View
+- Weekly View
+- Daily View
+- Previous Month
+- Next Month
+- Today's Date
+
+The calendar must use Asia/Kolkata timezone.
+
+## 3.2 Meeting Scheduling
+
+Management must be able to click a date on the calendar and create a meeting.
+
+Meeting information:
+
+- Meeting Title
+- Meeting Date
+- Start Time
+- End Time
+- Meeting Description
+- Participants
+- Meeting Platform
+- Google Meet Link
+- Created By
+- Meeting Status
+
+## 3.3 Google Meet Link
+
+Allow Management to enter or generate a Google Meet meeting link.
+
+Where Google Calendar API integration is configured, support creating Google Meet links automatically.
+
+If API credentials are unavailable, allow manual Google Meet link entry.
+
+## 3.4 Calendar Display
+
+After saving a meeting, display it directly on the relevant calendar date and time.
+
+Example:
+
+Date: 28 December 2026
+
+10:00 AM – 11:00 AM
+
+Meeting: Client Discussion
+
+Platform: Google Meet
+
+Display the meeting title and timing inside the calendar.
+
+When users click the meeting, open its complete details.
+
+Provide a Join Meeting button when a valid meeting link is available.
+
+Prevent overlapping meetings where applicable and show a scheduling warning.
+
+Employees must only see meetings they are authorised to access.
+
+---
+
+# 4. REMINDER MANAGEMENT SYSTEM
+
+Create an automatic reminder system for tasks and important business activities.
+
+## 4.1 Task Deadline Reminders
+
+Integrate reminders directly with the existing Task Management module.
+
+Whenever Management assigns a task, the system must use the existing task due date and due time.
+
+Example:
+
+Task: Customer Document Verification
+
+Assigned Employee: Ajay
+
+Deadline: 10 December 2026, 05:00 PM
+
+If the task remains incomplete, automatically send reminders.
+
+## 4.2 Daily Pending Task Reminders
+
+If a task is not completed before its deadline:
+
+- Generate an automatic reminder.
+- Notify the assigned employee.
+- Notify Super Admin.
+- Continue reminding the employee daily until the task is completed.
+
+Example notification:
+
+"Your task is still pending. Kindly make sure to complete it."
+
+Include:
+
+- Task Title
+- Assigned Employee
+- Due Date
+- Due Time
+- Current Status
+
+## 4.3 Reminder Rules
+
+1. Reminders must stop automatically when a task is marked Completed.
+2. Completed tasks must not receive further pending reminders.
+3. Blocked tasks should be identified separately.
+4. Overdue tasks must be highlighted.
+5. Prevent duplicate reminders within the same scheduled reminder interval.
+6. Allow Management to configure reminder frequency.
+7. Use server-side scheduled jobs, not browser-only timers.
+
+## 4.4 Other Reminders
+
+Allow Management to create reminders for:
+
+- Bill Payments
+- Meetings
+- Employee Events
+- Customer Follow-ups
+- B2B Partner Follow-ups
+- Important Company Activities
+
+Support:
+
+- One-time reminders
+- Daily reminders
+- Weekly reminders
+- Monthly reminders
+- Custom reminders
+
+Continue recurring reminders until the relevant item is marked completed or the reminder is disabled.
+
+Use the existing MG-OCC notification system wherever possible.
+
+---
+
+# 5. BILL & RECURRING PAYMENT MANAGEMENT
+
+Create a Bill Management module for tracking company subscriptions and recurring expenses.
+
+Integrate it into the existing Financial Records module without replacing the current financial functionality.
+
+## 5.1 Bill Categories
+
+Support:
+
+- Airtel Mobile Bills
+- Airtel Internet Bills
+- Wi-Fi Bills
+- Broadband Bills
+- Software Subscriptions
+- Domain Renewals
+- Hosting Payments
+- Office Expenses
+- Other Recurring Payments
+
+## 5.2 Bill Information
+
+Each bill must contain:
+
+- Bill Name
+- Provider Name
+- Category
+- Account Number / Customer ID
+- Bill Amount
+- Billing Date
+- Due Date
+- Payment Frequency
+- Payment Method
+- Reference Number
+- Supporting Invoice
+- Assigned Employee
+- Remarks
+- Payment Status
+
+Payment statuses:
+
+- Upcoming
+- Due
+- Overdue
+- Paid
+- Pending Verification
+
+## 5.3 Recurring Payment Management
+
+Support:
+
+- Monthly Payments
+- Quarterly Payments
+- Half-Yearly Payments
+- Yearly Payments
+- Custom Recurring Payments
+
+Automatically generate the next payment reminder based on the configured payment frequency.
+
+Example:
+
+Airtel Wi-Fi Bill
+
+Amount: ₹999
+
+Due Date: 10 January 2027
+
+Status: Upcoming
+
+## 5.4 Payment Notifications
+
+Notify Management about:
+
+- Upcoming bill payments.
+- Bills due today.
+- Overdue bills.
+- Payment completion.
+- Failed or pending payment verification.
+
+Allow Management to mark a bill as Paid.
+
+Store payment history.
+
+Do not automatically initiate payments or access bank accounts.
+
+---
+
+# 6. TASK COMPLETION TIMELINE & EMPLOYEE PERFORMANCE TRACKING
+
+This is an important enhancement to the existing Task Management module.
+
+Extend the current task system to measure whether employees complete assigned tasks within the given deadline.
+
+Do not replace the existing task statuses.
+
+Retain:
+
+- Pending
+- In Progress
+- Bidding
+- Completed
+- Blocked
+
+## 6.1 Task Deadline Tracking
+
+Every task must maintain:
+
+- Task Creation Date
+- Task Assignment Date
+- Task Due Date
+- Task Due Time
+- Actual Completion Date
+- Actual Completion Time
+- Assigned Employee
+- Task Status
+
+When an employee completes a task, automatically record the exact completion timestamp using the server/database time.
+
+Do not allow employees to manually change the actual completion timestamp.
+
+## 6.2 Timely Completion Calculation
+
+Compare:
+
+Actual Completion Date and Time
+
+WITH
+
+Assigned Task Deadline.
+
+Determine the completion result automatically.
+
+Use the following classifications:
+
+1. Timely Completed
+2. Late Completed
+3. Pending
+4. Overdue
+5. Blocked
+
+Rules:
+
+- If completed before the deadline, classify as Timely Completed.
+- If completed exactly at the deadline, classify as Timely Completed.
+- If completed after the deadline, classify as Late Completed.
+- If the deadline passes without completion, classify as Overdue.
+- If the task is still pending before the deadline, classify as Pending.
+
+IMPORTANT:
+
+Do not rely only on the current task status to determine performance.
+
+Maintain actual completion timestamps and deadline comparison history.
+
+## 6.3 Management Dashboard Display
+
+Enhance the existing Super Admin dashboard with additional task performance indicators.
+
+Display:
+
+- Total Tasks Assigned
+- Timely Completed Tasks
+- Late Completed Tasks
+- Pending Tasks
+- Overdue Tasks
+- Blocked Tasks
+
+Use the following visual indicators:
+
+Green Box – Timely Completed
+
+Red Box – Late Completed
+
+Orange Box – Overdue
+
+Yellow Box – Pending
+
+Grey Box – Blocked
+
+Display these indicators without changing the existing dashboard layout or design system.
+
+Management must be able to click each indicator and navigate to the corresponding filtered task list.
+
+## 6.4 Employee Dashboard Display
+
+Ajay and GP must be able to see their own task performance.
+
+Display:
+
+- Total Assigned Tasks
+- Completed Tasks
+- Timely Completed Tasks
+- Late Completed Tasks
+- Pending Tasks
+- Overdue Tasks
+- Blocked Tasks
+
+Provide an employee-specific task completion history.
+
+Employees must only see their own performance information.
+
+## 6.5 Task Completion Timeline
+
+Create a detailed timeline for every employee.
+
+Example:
+
+Task: Customer Document Verification
+
+Assigned Date: 08 December 2026
+
+Deadline: 10 December 2026 – 05:00 PM
+
+Completed Date: 10 December 2026 – 03:30 PM
+
+Result: Timely Completed
+
+Display the result in a green indicator.
+
+Another example:
+
+Task: University Application Processing
+
+Assigned Date: 08 December 2026
+
+Deadline: 10 December 2026 – 05:00 PM
+
+Completed Date: 11 December 2026 – 10:00 AM
+
+Result: Late Completed
+
+Display the result in a red indicator.
+
+## 6.6 Employee Performance Reports
+
+Allow Management to filter performance records by:
+
+- Employee
+- Date Range
+- Month
+- Task Status
+- Timely Completed
+- Late Completed
+- Overdue
+
+Display actual counts rather than relying only on percentages.
+
+Provide CSV export and print functionality using the existing report infrastructure.
+
+Maintain historical task completion information even if task deadlines are subsequently edited.
+
+Record deadline changes in task activity history.
+
+---
+
+# 7. LOGIN PAGE – SHOW / HIDE PASSWORD
+
+Enhance the existing login page with a password visibility option.
+
+Currently, the password field does not display an eye icon.
+
+Add a Show / Hide Password control.
+
+Requirements:
+
+- Display an eye icon inside the password input.
+- Clicking the eye icon must reveal the password.
+- Clicking again must hide the password.
+- Use Lucide icons: Eye and EyeOff.
+- Maintain the existing login page design.
+- Do not change the login form layout.
+- Do not change authentication logic.
+- Do not compromise password security.
+- Maintain mobile responsiveness.
+- Ensure the icon is accessible using keyboard navigation.
+
+This must be a small UI enhancement only.
+
+---
+
+# 8. DATABASE & BACKEND REQUIREMENTS
+
+Integrate the new features into the existing Supabase PostgreSQL database.
+
+Inspect the existing schema before creating new tables.
+
+Create new tables or extend existing tables where appropriate.
+
+Suggested database structures:
+
+1. employee_salary_details
+2. permission_requests
+3. permission_approval_history
+4. company_events
+5. calendar_events
+6. task_reminders
+7. bill_records
+8. bill_payment_history
+9. task_completion_history
+10. employee_performance_records
+
+Use:
+
+- UUID primary keys.
+- Foreign key relationships.
+- Created timestamps.
+- Updated timestamps.
+- Appropriate indexes.
+- Database constraints.
+- Server-side validation.
+
+Do not create duplicate tables if equivalent existing structures are already available.
+
+## Security
+
+Implement proper Supabase Row Level Security.
+
+Super Admin:
+
+- Organisation-wide access.
+- Full salary management.
+- Permission approval.
+- Event management.
+- Calendar management.
+- Bill management.
+- Employee performance monitoring.
+
+Employees:
+
+- View their own permission records.
+- Submit their own permission requests.
+- View their own task performance.
+- View authorised events and meetings.
+- View their own reminders.
+- No access to other employees' salary information.
+- No access to management-only settings.
+
+All permissions must be enforced server-side and through database RLS.
+
+---
+
+# 9. TESTING REQUIREMENTS
+
+Test every additional feature before marking it complete.
+
+PERMISSION TESTS:
+
+- Exactly 6 hours must not deduct leave.
+- 6 hours and 1 minute must deduct half-day leave.
+- 12 hours must deduct one full-day leave.
+- Verify salary deduction calculations.
+- Verify employee privacy.
+
+EVENT TESTS:
+
+- Create employee birthday events.
+- Create company programs.
+- Create interview events.
+- Verify monthly event display.
+
+CALENDAR TESTS:
+
+- Create Google Meet meeting.
+- Verify date and timing.
+- Verify calendar display.
+- Verify meeting details and Join Meeting link.
+
+REMINDER TESTS:
+
+- Assign a task with a deadline.
+- Allow deadline to pass.
+- Verify automatic reminders.
+- Complete the task.
+- Verify reminders stop.
+
+BILL MANAGEMENT TESTS:
+
+- Create Airtel bill.
+- Set due date.
+- Verify payment reminders.
+- Mark payment as Paid.
+- Verify payment history.
+
+TASK PERFORMANCE TESTS:
+
+- Complete task before deadline.
+- Verify green Timely Completed indicator.
+- Complete task after deadline.
+- Verify red Late Completed indicator.
+- Leave task incomplete after deadline.
+- Verify Overdue indicator.
+- Verify employee-specific performance dashboards.
+
+LOGIN TEST:
+
+- Verify Show Password.
+- Verify Hide Password.
+- Verify authentication remains functional.
+
+---
+
+# 10. IMPLEMENTATION RULES
+
+Implement the features in the following order:
+
+Phase A – Permission & Salary Management
+
+Phase B – Event Management
+
+Phase C – Monthly Calendar & Google Meet
+
+Phase D – Reminder Management
+
+Phase E – Bill & Recurring Payment Management
+
+Phase F – Task Completion Timeline & Employee Performance
+
+Phase G – Login Password Visibility
+
+Phase H – Database Integration & Security Testing
+
+After each phase:
+
+1. Inspect the existing implementation.
+2. Make the required modifications.
+3. Preserve existing components.
+4. Run TypeScript checks.
+5. Run the production build.
+6. Test the relevant functionality.
+7. Fix any errors.
+8. Report completed and pending work.
+
+Do not mark any feature as complete until it has been implemented and tested.
+
+FINAL REQUIREMENT:
+
+The objective is to enhance the existing MG-OCC application with these additional business management capabilities while preserving the existing design, dashboard, components, authentication and working functionality.
+
+**DO NOT REBUILD MG-OCC. ENHANCE THE EXISTING PROJECT ONLY.**

@@ -60,6 +60,7 @@ export const TASK_ACTIVITY_LABEL: Record<string, string> = {
   attachment_uploaded: "uploaded an attachment",
   submitted_for_review: "submitted a task for review",
   reassigned: "reassigned a task",
+  deadline_changed: "changed the deadline of a task",
 };
 
 export function humanize(value: string): string {

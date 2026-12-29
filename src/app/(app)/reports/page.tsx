@@ -4,6 +4,7 @@ import { buildTaskReport } from "@/lib/data/reports";
 import { ReportDocument } from "@/components/reports/report-document";
 import { PrintButton, ReportControls } from "@/components/reports/report-controls";
 import { Button } from "@/components/ui/button";
+import { ReportTabs } from "@/components/reports/report-tabs";
 import { reportQuery } from "@/lib/reports";
 import { todayIn } from "@/lib/format";
 
@@ -19,6 +20,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="mx-auto max-w-[1400px] space-y-4">
+      <ReportTabs active="tasks" />
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">Task reports</h2>
