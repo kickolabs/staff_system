@@ -76,6 +76,10 @@ export const NOTIFICATION_EVENT_GROUPS: { group: string; events: [string, string
     ],
   },
   {
+    group: "Salary",
+    events: [["salary.payment_reminder", "Daily salary payment reminders (unpaid months)"]],
+  },
+  {
     group: "Reminders",
     events: [
       ["task.reminder_overdue_admin", "Overdue task reminders"],

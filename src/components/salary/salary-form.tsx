@@ -4,12 +4,12 @@ import { submitWithoutReset } from "@/lib/form-submit";
 import { useActionState, useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { FileCheck2, Loader2, Save } from "lucide-react";
+import { Loader2, RefreshCw, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/shared/form-fields";
-import { saveSalaryDetails, saveSalaryStatement } from "@/app/(app)/salary/actions";
+import { recalculateSalary, saveSalaryDetails } from "@/app/(app)/salary/actions";
 import { formatINR } from "@/lib/format";
 import type { ActionResult } from "@/lib/action-result";
 
@@ -25,7 +25,7 @@ export function SalaryForm({ employeeId, details, today }: { employeeId: string;
   const router = useRouter();
   const [state, action, pending] = useActionState<ActionResult<{ id: string }> | null, FormData>(saveSalaryDetails.bind(null, employeeId), null);
   const [monthly, setMonthly] = useState(details ? String(Number(details.monthly_salary)) : "");
-  const [days, setDays] = useState(String(details?.working_days_per_month ?? 26));
+  const [days, setDays] = useState(String(details?.working_days_per_month ?? 30));
   const [hours, setHours] = useState(String(Number(details?.working_hours_per_day ?? 8)));
 
   useEffect(() => {
@@ -52,7 +52,7 @@ export function SalaryForm({ employeeId, details, today }: { employeeId: string;
         <Field label="Salary Effective Date" htmlFor="salary_effective_date" required error={fe.salary_effective_date} hint="Months from this date use this salary">
           <Input id="salary_effective_date" name="salary_effective_date" type="date" defaultValue={details?.salary_effective_date ?? today} required />
         </Field>
-        <Field label="Working Days Per Month" htmlFor="working_days_per_month" required error={fe.working_days_per_month}>
+        <Field label="Salary Calculation Days" htmlFor="working_days_per_month" required error={fe.working_days_per_month} hint="Default 30: daily salary = monthly ÷ 30, every month">
           <Input id="working_days_per_month" name="working_days_per_month" type="number" min={1} max={31} value={days} onChange={(e) => setDays(e.target.value)} />
         </Field>
         <Field label="Working Hours Per Day" htmlFor="working_hours_per_day" error={fe.working_hours_per_day} hint="Used for the hourly salary">
@@ -81,7 +81,7 @@ export function SalaryForm({ employeeId, details, today }: { employeeId: string;
   );
 }
 
-export function SaveStatementButton({ employeeId, month, saved }: { employeeId: string; month: string; saved: boolean }) {
+export function RecalculateButton({ employeeId, month, exists }: { employeeId: string; month: string; exists: boolean }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   return (
@@ -91,7 +91,7 @@ export function SaveStatementButton({ employeeId, month, saved }: { employeeId: 
       disabled={pending}
       onClick={() =>
         start(async () => {
-          const res = await saveSalaryStatement(employeeId, month);
+          const res = await recalculateSalary(employeeId, month);
           if (res.ok) {
             toast.success(res.message ?? "Saved");
             router.refresh();
@@ -99,7 +99,7 @@ export function SaveStatementButton({ employeeId, month, saved }: { employeeId: 
         })
       }
     >
-      {pending ? <Loader2 className="animate-spin" /> : <FileCheck2 />} {saved ? "Re-save statement" : "Save statement"}
+      {pending ? <Loader2 className="animate-spin" /> : <RefreshCw />} {exists ? "Recalculate" : "Create salary record"}
     </Button>
   );
 }

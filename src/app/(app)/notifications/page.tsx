@@ -12,10 +12,10 @@ import { cn } from "@/lib/utils";
 export const metadata = { title: "Notifications" };
 
 const PAGE = 25;
-const CATEGORIES = ["task", "reminder", "attendance", "finance", "bill", "meeting", "event", "b2b", "staff", "announcement"] as const;
+const CATEGORIES = ["task", "reminder", "attendance", "finance", "bill", "salary", "meeting", "event", "b2b", "staff", "announcement"] as const;
 
 export default async function NotificationsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  await requireSession();
+  const { isSuperAdmin } = await requireSession();
   const sp = await searchParams;
   const state = sp.state === "unread" || sp.state === "read" ? sp.state : "all";
   const category = CATEGORIES.includes(sp.category as (typeof CATEGORIES)[number]) ? sp.category! : null;
@@ -60,7 +60,7 @@ export default async function NotificationsPage({ searchParams }: { searchParams
         ))}
         <span className="mx-1 w-px bg-border" aria-hidden />
         <Link href={href({ category: null })} className={chip(!category)}>All types</Link>
-        {CATEGORIES.map((c) => (
+        {CATEGORIES.filter((c) => isSuperAdmin || c !== "salary").map((c) => (
           <Link key={c} href={href({ category: c })} className={chip(category === c)}>
             {c === "b2b" ? "B2B" : humanize(c)}
           </Link>

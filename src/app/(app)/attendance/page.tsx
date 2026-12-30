@@ -21,6 +21,10 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { formatDay } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { createClient } from "@/lib/supabase/server";
+import { DayTypeBanner } from "@/components/attendance/day-type-banner";
+import { MarkHolidayDialog, NotHolidayButton } from "@/components/salary/holiday-manager";
+import { dayType } from "@/lib/data/salary";
 
 export const metadata = { title: "Attendance" };
 
@@ -37,6 +41,12 @@ function shiftDay(date: string, days: number) {
   const d = new Date(`${date}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
+}
+
+async function possibleHoliday(date: string) {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("possible_company_holidays", { p_from: date, p_to: date });
+  return (data ?? []).length > 0;
 }
 
 export default async function AttendancePage({ searchParams }: { searchParams: Promise<SP> }) {
@@ -59,8 +69,10 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
       listPermissions({ employee: profile.id, status: null, month: null, limit: 50 }),
     ]);
     const lines: AttendanceLine[] = history.rows.map((r) => ({ key: r.id, date: r.work_date, employeeId: r.employee_id, row: r }));
+    const todayType = await dayType(today);
     return (
       <div className="mx-auto max-w-[1200px] space-y-6">
+        <DayTypeBanner date={today} kind={todayType.kind} name={todayType.name} today />
         <AttendancePanel
           today={today}
           timezone={timezone}
@@ -169,6 +181,7 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
       .filter((l) => !employee || l.employee.id === employee)
       .map((l) => ({ key: l.employee.id, date, employeeId: l.employee.id, employeeName: l.employee.full_name, row: l.row }));
     const checkedIn = sheet.lines.filter((l) => l.row?.check_in_at).length;
+    const [type, flagged] = await Promise.all([dayType(date), date < sheet.today && checkedIn === 0 ? possibleHoliday(date) : false]);
     body = (
       <>
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -201,6 +214,17 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
             <span className="font-medium text-heading">{checkedIn}</span> of {sheet.lines.length} employees checked in on {formatDay(date)}
           </p>
         </div>
+        <DayTypeBanner date={date} kind={type.kind} name={type.name} today={date === sheet.today} />
+        {flagged && (
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-yellow-500/30 bg-yellow-400/10 px-4 py-3 text-sm text-yellow-800">
+            <span className="min-w-0 flex-1">
+              <span className="font-semibold">No employee recorded attendance on {formatDay(date)}.</span>
+              <span className="block text-xs">Was it a company holiday? Until you decide, nobody&apos;s salary is deducted for this day.</span>
+            </span>
+            <MarkHolidayDialog date={date} />
+            <NotHolidayButton date={date} />
+          </div>
+        )}
         <AttendanceTable lines={lines} timezone={timezone} showEmployee showDate={false} emptyText="No active employees." />
       </>
     );
