@@ -67,7 +67,8 @@ try {
     check("No SECURITY DEFINER function is callable by anonymous users", anonExec.length === 0, names(anonExec, "proname"));
 
     const internal = ["check_task_reminders", "process_due_reminders", "check_bill_reminders", "announce_birthdays", "check_missing_attendance",
-      "publish_due_announcements", "emit_notification_event", "claim_notification_deliveries", "queue_fallback_delivery", "advance_bill", "announce"];
+      "publish_due_announcements", "emit_notification_event", "claim_notification_deliveries", "queue_fallback_delivery", "advance_bill", "announce",
+      "salary_days_internal", "salary_compute", "refresh_salary_record", "generate_monthly_salary_records", "send_salary_payment_reminders"];
     const callable = sql(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname = any (array[${internal.map((f) => `'${f}'`).join(",")}])
         and has_function_privilege('authenticated', p.oid, 'execute')`);

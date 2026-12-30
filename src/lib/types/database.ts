@@ -134,6 +134,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"attendance_absence_reviews": {
+                  Row: {
+                    "absence_date": string,"classification": string,"employee_id": string,"id": string,"remarks": string | null,"reviewed_at": string,"reviewed_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "absence_date": string,"classification": string,"employee_id": string,"id"?: string,"remarks"?: string | null,"reviewed_at"?: string,"reviewed_by"?: string | null
+                  }
+                  Update: {
+                    "absence_date"?: string,"classification"?: string,"employee_id"?: string,"id"?: string,"remarks"?: string | null,"reviewed_at"?: string,"reviewed_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "attendance_absence_reviews_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "attendance_absence_reviews_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "attendance_absence_reviews_reviewed_by_fkey"
+      columns: ["reviewed_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "attendance_absence_reviews_reviewed_by_fkey"
+      columns: ["reviewed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"attendance_events": {
                   Row: {
                     "attendance_id": string,"created_at": string,"employee_id": string,"event_type": Database["public"]['Enums']["attendance_event_type"],"id": string,"notes": string | null,"occurred_at": string,"recorded_by": string | null,"source": string
@@ -459,6 +497,44 @@ isOneToOne: false
     },{
       foreignKeyName: "company_events_created_by_fkey"
       columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"company_holidays": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"holiday_date": string,"id": string,"name": string,"notes": string | null,"removed_at": string | null,"removed_by": string | null,"removed_reason": string | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"holiday_date": string,"id"?: string,"name"?: string,"notes"?: string | null,"removed_at"?: string | null,"removed_by"?: string | null,"removed_reason"?: string | null,"status"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"holiday_date"?: string,"id"?: string,"name"?: string,"notes"?: string | null,"removed_at"?: string | null,"removed_by"?: string | null,"removed_reason"?: string | null,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "company_holidays_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "company_holidays_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "company_holidays_removed_by_fkey"
+      columns: ["removed_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "company_holidays_removed_by_fkey"
+      columns: ["removed_by"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -1024,14 +1100,14 @@ isOneToOne: false
                   ]
                 },"org_settings": {
                   Row: {
-                    "attendance_reminder_time": string,"check_in_alert_time": string,"created_at": string,"default_task_due_time": string,"expected_check_in": string,"expected_check_out": string,"expected_lunch_in": string,"expected_lunch_out": string,"id": boolean,"organisation_name": string,"portal_url": string,"reminder_interval_minutes": number,"task_due_soon_hours": number,"task_reminder_interval_hours": number,"timezone": string,"updated_at": string,"working_days": (number)[]
+                    "attendance_reminder_time": string,"check_in_alert_time": string,"created_at": string,"default_task_due_time": string,"expected_check_in": string,"expected_check_out": string,"expected_lunch_in": string,"expected_lunch_out": string,"id": boolean,"organisation_name": string,"portal_url": string,"reminder_interval_minutes": number,"salary_reminder_time": string,"task_due_soon_hours": number,"task_reminder_interval_hours": number,"timezone": string,"updated_at": string,"working_days": (number)[]
                   }
                   ComputedFields: never
                   Insert: {
-                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"default_task_due_time"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"task_due_soon_hours"?: number,"task_reminder_interval_hours"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
+                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"default_task_due_time"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"salary_reminder_time"?: string,"task_due_soon_hours"?: number,"task_reminder_interval_hours"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
                   }
                   Update: {
-                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"default_task_due_time"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"task_due_soon_hours"?: number,"task_reminder_interval_hours"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
+                    "attendance_reminder_time"?: string,"check_in_alert_time"?: string,"created_at"?: string,"default_task_due_time"?: string,"expected_check_in"?: string,"expected_check_out"?: string,"expected_lunch_in"?: string,"expected_lunch_out"?: string,"id"?: boolean,"organisation_name"?: string,"portal_url"?: string,"reminder_interval_minutes"?: number,"salary_reminder_time"?: string,"task_due_soon_hours"?: number,"task_reminder_interval_hours"?: number,"timezone"?: string,"updated_at"?: string,"working_days"?: (number)[]
                   }
                   Relationships: [
                     
@@ -1292,14 +1368,14 @@ isOneToOne: false
                   ]
                 },"salary_calculations": {
                   Row: {
-                    "calculated_by": string | null,"created_at": string,"daily_salary": number,"employee_id": string,"id": string,"leave_days": number,"monthly_salary": number,"net_salary": number,"permission_ids": (string)[],"salary_month": string,"total_deduction": number,"updated_at": string,"working_days_per_month": number
+                    "attendance_days": number,"before_joining_days": number,"calculated_by": string | null,"company_holidays": number,"created_at": string,"daily_salary": number,"employee_id": string,"id": string,"last_calculated_at": string,"leave_days": number,"month_days": number,"monthly_salary": number,"net_salary": number,"paid_amount": number | null,"paid_at": string | null,"paid_by": string | null,"paid_on": string | null,"payment_status": string,"permission_ids": (string)[],"permission_leave_days": number,"recalculated_at": string | null,"recalculated_net": number | null,"review_days": number,"salary_month": string,"total_deduction": number,"unpaid_leave_days": number,"updated_at": string,"weekly_holidays": number,"working_days_per_month": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "calculated_by"?: string | null,"created_at"?: string,"daily_salary": number,"employee_id": string,"id"?: string,"leave_days": number,"monthly_salary": number,"net_salary": number,"permission_ids"?: (string)[],"salary_month": string,"total_deduction": number,"updated_at"?: string,"working_days_per_month": number
+                    "attendance_days"?: number,"before_joining_days"?: number,"calculated_by"?: string | null,"company_holidays"?: number,"created_at"?: string,"daily_salary": number,"employee_id": string,"id"?: string,"last_calculated_at"?: string,"leave_days": number,"month_days"?: number,"monthly_salary": number,"net_salary": number,"paid_amount"?: number | null,"paid_at"?: string | null,"paid_by"?: string | null,"paid_on"?: string | null,"payment_status"?: string,"permission_ids"?: (string)[],"permission_leave_days"?: number,"recalculated_at"?: string | null,"recalculated_net"?: number | null,"review_days"?: number,"salary_month": string,"total_deduction": number,"unpaid_leave_days"?: number,"updated_at"?: string,"weekly_holidays"?: number,"working_days_per_month": number
                   }
                   Update: {
-                    "calculated_by"?: string | null,"created_at"?: string,"daily_salary"?: number,"employee_id"?: string,"id"?: string,"leave_days"?: number,"monthly_salary"?: number,"net_salary"?: number,"permission_ids"?: (string)[],"salary_month"?: string,"total_deduction"?: number,"updated_at"?: string,"working_days_per_month"?: number
+                    "attendance_days"?: number,"before_joining_days"?: number,"calculated_by"?: string | null,"company_holidays"?: number,"created_at"?: string,"daily_salary"?: number,"employee_id"?: string,"id"?: string,"last_calculated_at"?: string,"leave_days"?: number,"month_days"?: number,"monthly_salary"?: number,"net_salary"?: number,"paid_amount"?: number | null,"paid_at"?: string | null,"paid_by"?: string | null,"paid_on"?: string | null,"payment_status"?: string,"permission_ids"?: (string)[],"permission_leave_days"?: number,"recalculated_at"?: string | null,"recalculated_net"?: number | null,"review_days"?: number,"salary_month"?: string,"total_deduction"?: number,"unpaid_leave_days"?: number,"updated_at"?: string,"weekly_holidays"?: number,"working_days_per_month"?: number
                   }
                   Relationships: [
                     {
@@ -1323,6 +1399,106 @@ isOneToOne: false
     },{
       foreignKeyName: "salary_calculations_employee_id_fkey"
       columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "salary_calculations_paid_by_fkey"
+      columns: ["paid_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "salary_calculations_paid_by_fkey"
+      columns: ["paid_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"salary_corrections": {
+                  Row: {
+                    "corrected_by": string | null,"created_at": string,"id": string,"new_values": NonNullable<Json>,"old_values": NonNullable<Json>,"reason": string,"salary_record_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "corrected_by"?: string | null,"created_at"?: string,"id"?: string,"new_values": NonNullable<Json>,"old_values": NonNullable<Json>,"reason": string,"salary_record_id": string
+                  }
+                  Update: {
+                    "corrected_by"?: string | null,"created_at"?: string,"id"?: string,"new_values"?: NonNullable<Json>,"old_values"?: NonNullable<Json>,"reason"?: string,"salary_record_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "salary_corrections_corrected_by_fkey"
+      columns: ["corrected_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "salary_corrections_corrected_by_fkey"
+      columns: ["corrected_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "salary_corrections_salary_record_id_fkey"
+      columns: ["salary_record_id"]
+isOneToOne: false
+      referencedRelation: "salary_calculations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"salary_payments": {
+                  Row: {
+                    "amount": number,"created_at": string,"employee_id": string,"id": string,"paid_on": string,"payment_method": Database["public"]['Enums']["payment_method"] | null,"recorded_by": string | null,"reference": string | null,"remarks": string | null,"salary_month": string,"salary_record_id": string,"status": string,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"created_at"?: string,"employee_id": string,"id"?: string,"paid_on": string,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"recorded_by"?: string | null,"reference"?: string | null,"remarks"?: string | null,"salary_month": string,"salary_record_id": string,"status"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                  }
+                  Update: {
+                    "amount"?: number,"created_at"?: string,"employee_id"?: string,"id"?: string,"paid_on"?: string,"payment_method"?: Database["public"]['Enums']["payment_method"] | null,"recorded_by"?: string | null,"reference"?: string | null,"remarks"?: string | null,"salary_month"?: string,"salary_record_id"?: string,"status"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "salary_payments_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "salary_payments_employee_id_fkey"
+      columns: ["employee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "salary_payments_recorded_by_fkey"
+      columns: ["recorded_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "salary_payments_recorded_by_fkey"
+      columns: ["recorded_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "salary_payments_salary_record_id_fkey"
+      columns: ["salary_record_id"]
+isOneToOne: false
+      referencedRelation: "salary_calculations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "salary_payments_voided_by_fkey"
+      columns: ["voided_by"]
+isOneToOne: false
+      referencedRelation: "attendance_exceptions"
+      referencedColumns: ["employee_id"]
+    },{
+      foreignKeyName: "salary_payments_voided_by_fkey"
+      columns: ["voided_by"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -1599,12 +1775,15 @@ isOneToOne: false
 "announce_birthdays":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"apply_salary_correction":
+{ Args: { "p_reason": string,"p_record": string }; Returns: undefined
+                           },
 "bill_cycle_due":
 { Args: { "p_anchor": string,"p_custom": number,"p_freq": Database["public"]['Enums']["bill_frequency"],"p_n": number }; Returns: string
                            },
 "calculate_salary":
 { Args: { "p_employee": string,"p_month": string }; Returns: {
-              "daily_salary": number,"employee_id": string,"half_day_salary": number,"has_salary": boolean,"hourly_salary": number,"leave_days": number,"monthly_salary": number,"net_salary": number,"permission_ids": (string)[],"salary_month": string,"total_deduction": number,"working_days_per_month": number,"working_hours_per_day": number
+              "attendance_days": number,"before_joining_days": number,"company_holidays": number,"daily_salary": number,"employee_id": string,"half_day_salary": number,"has_salary": boolean,"hourly_salary": number,"leave_days": number,"month_days": number,"monthly_salary": number,"net_salary": number,"permission_ids": (string)[],"permission_leave_days": number,"review_days": number,"salary_month": string,"total_deduction": number,"unpaid_leave_days": number,"weekly_holidays": number,"working_days_per_month": number,"working_hours_per_day": number
             }[]
                            },
 "can_access_object":
@@ -1690,6 +1869,9 @@ isOneToOne: false
               "amount": number,"employee_id": string,"status": Database["public"]['Enums']["finance_status"],"total": number
             }[]
                            },
+"generate_monthly_salary_records":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "has_permission":
 { Args: { "p_key": string }; Returns: boolean
                            },
@@ -1704,6 +1886,9 @@ isOneToOne: false
                            },
 "mark_all_notifications_read":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"mark_salary_paid":
+{ Args: { "p_amount": number,"p_method": Database["public"]['Enums']["payment_method"],"p_paid_on": string,"p_record": string,"p_reference": string,"p_remarks": string }; Returns: string
                            },
 "meeting_conflicts":
 { Args: { "p_date": string,"p_end": string,"p_exclude"?: string,"p_participants": (string)[],"p_start": string }; Returns: {
@@ -1725,6 +1910,11 @@ isOneToOne: false
 "permission_leave_days":
 { Args: { "p_minutes": number }; Returns: number
                            },
+"possible_company_holidays":
+{ Args: { "p_from": string,"p_to": string }; Returns: {
+              "day": string
+            }[]
+                           },
 "process_due_reminders":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -1736,6 +1926,9 @@ isOneToOne: false
                            },
 "queue_fallback_delivery":
 { Args: { "p_delivery_id": string }; Returns: string
+                           },
+"recalculate_salary":
+{ Args: { "p_employee": string,"p_month": string }; Returns: string
                            },
 "record_attendance":
 { Args: { "p_event": Database["public"]['Enums']["attendance_event_type"] }; Returns: {
@@ -1758,16 +1951,37 @@ isOneToOne: false
 "record_bill_payment":
 { Args: { "p_amount": number,"p_bill": string,"p_method": Database["public"]['Enums']["payment_method"],"p_paid_on": string,"p_reference": string,"p_remarks": string }; Returns: string
                            },
+"refresh_salary_record":
+{ Args: { "p_create"?: boolean,"p_employee": string,"p_month": string }; Returns: string
+                           },
 "reminder_occurrence_at":
 { Args: { "p_custom": number,"p_freq": Database["public"]['Enums']["reminder_frequency"],"p_n": number,"p_start": string,"p_time": string }; Returns: string
                            },
 "safe_date":
 { Args: { "p_day": number,"p_month": number,"p_year": number }; Returns: string
                            },
+"salary_compute":
+{ Args: { "p_employee": string,"p_month": string }; Returns: {
+              "attendance_days": number,"before_joining_days": number,"company_holidays": number,"daily_salary": number,"employee_id": string,"half_day_salary": number,"has_salary": boolean,"hourly_salary": number,"leave_days": number,"month_days": number,"monthly_salary": number,"net_salary": number,"permission_ids": (string)[],"permission_leave_days": number,"review_days": number,"salary_month": string,"total_deduction": number,"unpaid_leave_days": number,"weekly_holidays": number,"working_days_per_month": number,"working_hours_per_day": number
+            }[]
+                           },
+"salary_days_internal":
+{ Args: { "p_employee": string,"p_month": string }; Returns: {
+              "attendance_id": string,"classification": string,"day": string,"deduction": number,"holiday_name": string,"kind": string,"permission_days": number
+            }[]
+                           },
+"salary_month_days":
+{ Args: { "p_employee": string,"p_month": string }; Returns: {
+              "attendance_id": string,"classification": string,"day": string,"deduction": number,"holiday_name": string,"kind": string,"permission_days": number
+            }[]
+                           },
 "scheduled_jobs_status":
 { Args: Record<PropertyKey, never>; Returns: {
               "active": boolean,"jobname": string,"last_run_at": string,"last_status": string,"schedule": string
             }[]
+                           },
+"send_salary_payment_reminders":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "staff_birthdays":
 { Args: Record<PropertyKey, never>; Returns: {
@@ -1803,6 +2017,9 @@ isOneToOne: false
                            },
 "verify_bill_payment":
 { Args: { "p_approve": boolean,"p_payment": string,"p_remarks": string }; Returns: undefined
+                           },
+"void_salary_payment":
+{ Args: { "p_payment": string,"p_reason": string }; Returns: undefined
                            }
           }
           Enums: {
